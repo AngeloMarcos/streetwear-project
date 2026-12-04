@@ -112,9 +112,10 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
         <nav className="pill__nav" aria-label="Principal">
           {navLink('/loja', 'Loja')}
           {navLink('/loja?tag=novo', 'Novidades')}
-          {navLink('/drop', 'Drop')}
-          {navLink('/lookbook', 'Lookbook')}
-          {navLink('/collabs', 'Collabs')}
+          {site.sections.drop && navLink('/drop', 'Drop')}
+          {site.sections.lookbook && navLink('/lookbook', 'Lookbook')}
+          {site.sections.collab && navLink('/collabs', 'Collabs')}
+          {navLink('/ajuda', 'Ajuda')}
           {blackFriday && navLink('/black-friday', 'Black Friday', 'pill__bf')}
         </nav>
         <button className="pill__btn pill__search" aria-label="Buscar" onClick={() => setSearch(!search)}>Busca</button>
@@ -137,11 +138,11 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
           {CAT_KEYS.map((cat) => (
             <Link key={cat} href={`/loja?cat=${cat}`} tabIndex={tab} className="mobile-menu__sub">— {CATEGORIES[cat].toLowerCase()}</Link>
           ))}
-          <Link href="/drop" tabIndex={tab}>drop da semana</Link>
-          <Link href="/lookbook" tabIndex={tab}>lookbook</Link>
-          <Link href="/collabs" tabIndex={tab}>collabs</Link>
-          <Link href="/blog" tabIndex={tab}>blog</Link>
-          <Link href="/sobre" tabIndex={tab}>sobre</Link>
+          {site.sections.drop && <Link href="/drop" tabIndex={tab}>drop da semana</Link>}
+          {site.sections.lookbook && <Link href="/lookbook" tabIndex={tab}>lookbook</Link>}
+          {site.sections.collab && <Link href="/collabs" tabIndex={tab}>collabs</Link>}
+          {site.sections.blog && <Link href="/blog" tabIndex={tab}>blog</Link>}
+          {site.sections.sobre && <Link href="/sobre" tabIndex={tab}>sobre</Link>}
           <Link href="/ajuda" tabIndex={tab}>ajuda</Link>
           <button type="button" tabIndex={tab} onClick={() => { setMenu(false); setSearch(true); }}>busca</button>
         </nav>

@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function PostPage({ params }: { params: Params }) {
+  if (!site.sections.blog) notFound(); // seção desligada em site.ts
   const post = find((await params).slug);
   if (!post) notFound();
   const products = await getProductsBySlugs(post.products);

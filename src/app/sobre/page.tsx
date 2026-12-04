@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
@@ -7,6 +8,7 @@ import { ProductArt } from '@/components/ProductArt';
 export const metadata: Metadata = { title: 'Sobre', description: `${site.fullName}: ${site.tagline}` };
 
 export default async function SobrePage() {
+  if (!site.sections.sobre) notFound(); // seção desligada em site.ts
   const art = await getProductsBySlugs(site.hero.products);
   return (
     <>

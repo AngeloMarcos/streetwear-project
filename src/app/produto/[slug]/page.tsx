@@ -1,3 +1,4 @@
+import { site } from '@/content/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -8,6 +9,7 @@ import { installments, money, pixPrice } from '@/lib/pricing';
 import { ProductArt } from '@/components/ProductArt';
 import { ProductStrip } from '@/components/Campaign';
 import { AddToCart } from '@/components/AddToCart';
+import { TrackViewContent } from '@/components/MetaPixel';
 import { ShippingCalc } from '@/components/Forms';
 import { RecentlyViewed, ShareButton } from '@/components/Extras';
 
@@ -104,11 +106,12 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <AddToCart p={p} apparel={p.category === 'roupas'} />
+          <TrackViewContent id={p.slug} priceCents={p.priceCents} name={p.name} />
 
           <ul className="trust">
-            <li>Troca grátis em até 30 dias</li>
+            <li>{site.policies.exchangeShort}</li>
             <li>Frete grátis acima de {money(shopConfig.freeShippingCents)}</li>
-            <li>Envio em até 2 dias úteis</li>
+            <li>{site.policies.shippingShort}</li>
             <li>Pagamento seguro via Mercado Pago</li>
           </ul>
 
@@ -117,7 +120,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <details><summary>Composição e cuidados</summary><ul>{care(p.type).map((c) => <li key={c}>{c}</li>)}</ul></details>
             <details>
               <summary>Envio e trocas</summary>
-              <p>Frete grátis acima de {money(shopConfig.freeShippingCents)}. Primeira troca grátis em até 30 dias, tudo pelo WhatsApp.</p>
+              <p>Frete grátis acima de {money(shopConfig.freeShippingCents)}. {site.policies.exchangeShort}.</p>
               <ShippingCalc />
             </details>
           </div>

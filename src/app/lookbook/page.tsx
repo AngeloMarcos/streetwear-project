@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
@@ -10,6 +11,7 @@ export const metadata: Metadata = { title: 'Lookbook', description: 'Lookbook Ve
 
 /** Lookbook no estilo Supreme: um look por vez, centralizado, com a legenda das peças em letra de máquina */
 export default async function Lookbook() {
+  if (!site.sections.lookbook) notFound(); // seção desligada em site.ts
   const lb = site.lookbook;
   const cover = site.campaigns.lookbook;
   const all = await getProductsBySlugs(lb.looks.flatMap((l) => l.slugs));

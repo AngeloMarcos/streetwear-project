@@ -1,5 +1,6 @@
 'use client';
 
+import { commerce, track } from '@/lib/pixel';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ShopConfig } from '@/lib/config';
 import { totals } from '@/lib/pricing';
@@ -106,6 +107,7 @@ export function CartProvider({ config, children }: { config: ShopConfig; childre
         art: { slug: p.slug, type: p.type, color: p.color, bg: p.bg, ink: p.ink, print: p.print, images: p.images },
       }];
     });
+    track('AddToCart', commerce([{ id: p.slug, qty, priceCents: p.priceCents }]));
     if (!opts?.silent) toast(`${p.name} (${v.size}) no carrinho`);
   }, [toast]);
 

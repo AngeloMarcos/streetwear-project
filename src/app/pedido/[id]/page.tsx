@@ -6,6 +6,7 @@ import { METHOD_LABEL, STATUS_LABEL, tokenMatches } from '@/lib/orders';
 import { demoPayments } from '@/lib/mp';
 import { money } from '@/lib/pricing';
 import { PixBox, StatusWatcher } from './PixBox';
+import { TrackPurchase } from '@/components/MetaPixel';
 
 const TRACK = ['Pedido feito', 'Pagamento confirmado', 'Enviado', 'Entregue'];
 const STEP: Record<string, number> = { PENDING: 1, PAID: 2, SHIPPED: 3, DELIVERED: 4 };
@@ -14,7 +15,7 @@ export const metadata: Metadata = { title: 'Pedido', robots: { index: false } };
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
   const [{ id }, { t }] = await Promise.all([params, searchParams]);
-  const o = await db.order.findUnique({ where: { id }, include: { items: true } });
+  const o = await db.order.findUnique({ where: { id }, include: { items: { include: { product: { select: { slug: true } } } } } });
   if (!o || !tokenMatches(o.accessToken, t)) notFound();
 
   const pending = o.status === 'PENDING';
@@ -39,6 +40,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       {o.trackingCode && <p style={{ marginTop: 12 }}>Rastreio: <b>{o.trackingCode}</b> — <a className="link-arrow" href={`https://rastreamento.correios.com.br/app/index.php?objeto=${encodeURIComponent(o.trackingCode)}`} target="_blank" rel="noopener">acompanhar</a></p>}
 
       {pending && <StatusWatcher id={o.id} token={o.accessToken} />}
+      {(o.status === 'PAID' || o.status === 'SHIPPED' || o.status === 'DELIVERED') && (
+        <TrackPurchase orderId={o.id} totalCents={o.totalCents} items={o.items.map((i) => ({ id: i.product?.slug ?? i.productId ?? i.name, qty: i.qty, priceCents: i.priceCents }))} />
+      )}
 
       {pending && o.paymentMethod === 'PIX' && o.pixQr && (
         <PixBox id={o.id} token={o.accessToken} code={o.pixQr} base64={o.pixQrBase64} amount={money(o.totalCents)} expiresAt={o.pixExpiresAt?.toISOString() ?? null} demo={demo} />
@@ -50,7 +54,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           {demo && <PixBox id={o.id} token={o.accessToken} code="" base64={null} amount={money(o.totalCents)} expiresAt={null} demo onlySimulate />}
         </div>
       )}
-      {o.status === 'PAID' && <p style={{ margin: '16px 0', maxWidth: 560 }}>Pagamento confirmado. Vamos separar e enviar em até 2 dias úteis — o código de rastreio aparece aqui e chega no seu e-mail.</p>}
+      {o.status === 'PAID' && <p style={{ margin: '16px 0', maxWidth: 560 }}>Pagamento confirmado. Vamos separar e enviar — o código de rastreio aparece aqui e chega no seu e-mail.</p>}
       {o.status === 'CANCELED' && <p style={{ margin: '16px 0' }}>Este pedido foi cancelado (pagamento não concluído). Os itens voltaram pro estoque.</p>}
 
       <div className="order-summary">

@@ -16,6 +16,8 @@ import { SiteChrome } from '@/components/SiteChrome';
 import { shopConfig, siteUrl } from '@/lib/config';
 import { site } from '@/content/site';
 import { getBf } from '@/lib/products';
+import { MetaPixel } from '@/components/MetaPixel';
+import { money } from '@/lib/pricing';
 
 // Todas as páginas leem estoque/preço do banco a cada acesso
 export const dynamic = 'force-dynamic';
@@ -38,11 +40,18 @@ export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const bf = await getBf();
+  // Faixa do topo montada a partir do .env (nunca prometer o que a loja não cumpre)
+  const base = [
+    `FRETE GRÁTIS ACIMA DE ${money(shopConfig.freeShippingCents).replace(/,00$/, '').toUpperCase()}`,
+    `${shopConfig.pixDiscountPercent}% OFF NO PIX`,
+    `ATÉ ${shopConfig.maxInstallments}X SEM JUROS`,
+    ...site.announcements,
+  ];
   const list = bf.phase === 'live'
-    ? [`BLACK FRIDAY · ATÉ ${bf.maxPercent}% OFF`, `SÓ ATÉ ${bf.endLabel}`, ...site.announcements]
+    ? [`BLACK FRIDAY · ATÉ ${bf.maxPercent}% OFF`, `SÓ ATÉ ${bf.endLabel}`, ...base]
     : bf.phase === 'teaser'
-      ? [`BLACK FRIDAY ${bf.startLabel} · ATÉ ${bf.maxPercent}% OFF`, ...site.announcements]
-      : site.announcements;
+      ? [`BLACK FRIDAY ${bf.startLabel} · ATÉ ${bf.maxPercent}% OFF`, ...base]
+      : base;
   const ann = [...list, ...list];
   return (
     <html lang="pt-BR" className={`${archivo.variable} ${geist.variable} ${serif.variable} ${mono.variable}`}>
@@ -75,18 +84,23 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="footer__grid">
               <div>
                 <Logo footer />
-                <p className="muted">Feito na rua, desde 2026.</p>
+                <p className="muted">{site.tagline}</p>
               </div>
               <div>
                 <h4>Loja</h4>
                 <Link href="/loja?tag=novo">Novidades</Link><Link href="/loja?cat=roupas">Roupas</Link>
                 <Link href="/loja?cat=acessorios">Acessórios</Link><Link href="/loja?cat=skate">Skate</Link>
-                <Link href="/collabs">Collabs</Link><Link href="/drop">Drop da semana</Link>
+                {site.sections.collab && <Link href="/collabs">Collabs</Link>}
+                {site.sections.drop && <Link href="/drop">Drop da semana</Link>}
               </div>
-              <div>
-                <h4>{site.name}</h4>
-                <Link href="/sobre">Sobre</Link><Link href="/blog">Blog</Link><Link href="/lookbook">Lookbook</Link>
-              </div>
+              {(site.sections.sobre || site.sections.blog || site.sections.lookbook) && (
+                <div>
+                  <h4>{site.name}</h4>
+                  {site.sections.sobre && <Link href="/sobre">Sobre</Link>}
+                  {site.sections.blog && <Link href="/blog">Blog</Link>}
+                  {site.sections.lookbook && <Link href="/lookbook">Lookbook</Link>}
+                </div>
+              )}
               <div>
                 <h4>Ajuda</h4>
                 <Link href="/ajuda#trocas">Trocas e devoluções</Link><Link href="/ajuda#envio">Envio e prazos</Link>
@@ -110,6 +124,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="footer__mark" aria-hidden>{site.name}</div>
           </footer>
           </SiteChrome>
+          {process.env.META_PIXEL_ID && <Suspense fallback={null}><MetaPixel id={process.env.META_PIXEL_ID.trim()} /></Suspense>}
           <CartDrawer />
           <WhatsAppButton href={site.social.whatsapp} />
           <SiteChrome><SignupPopup blackFriday={bf.phase === 'teaser'} maxPercent={bf.maxPercent} /></SiteChrome>

@@ -1,9 +1,28 @@
 // Conteúdo editorial da loja. Edite aqui textos da home, nome do drop, lookbook e journal.
+// Regra: só publicar o que for verdade para a marca (nada de collab, drop ou matéria inventada).
 export const site = {
   name: 'STREET DREAMS',
   fullName: 'Street Dreams',
-  tagline: 'Streetwear, skate e drops semanais.',
-  announcements: ['VERÃO 27 NO AR', 'FRETE GRÁTIS ACIMA DE R$ 299', '5% OFF NO PIX', 'ATÉ 6X SEM JUROS', 'DROP TODA QUINTA 11H', 'TROCA GRÁTIS EM 30 DIAS'],
+  tagline: 'Streetwear para o dia a dia na rua.',
+  // Avisos extras da faixa do topo. Frete grátis, Pix e parcelas já entram sozinhos a partir do .env.
+  announcements: [] as string[],
+  // Seções da loja. Só ligue (true) quando houver conteúdo REAL para elas.
+  // Desligada: some da home e do menu, e a página responde 404.
+  sections: {
+    drop: false,      // /drop — só com drop agendado de verdade
+    collab: false,    // /collabs — só com collab real
+    lookbook: false,  // /lookbook — só com fotos reais dos looks
+    blog: false,      // /blog — só com matérias reais
+    sobre: false,     // /sobre — só com a história real da marca
+  },
+  // Regras de envio e troca mostradas no site todo (produto, carrinho, checkout, ajuda).
+  // ⚠️ Confirmar com o Kelvin o prazo de postagem e a política de troca antes de prometer mais que isso.
+  policies: {
+    shipping: 'Enviamos para todo o Brasil. Depois da confirmação do pagamento, o pedido é separado e postado, e você recebe o código de rastreio.',
+    shippingShort: 'Envio para todo o Brasil com rastreio',
+    exchange: 'Troca de tamanho pelo WhatsApp, com a peça sem uso e com etiqueta. Pelo Código de Defesa do Consumidor, você pode desistir da compra em até 7 dias após receber o pedido, com reembolso integral.',
+    exchangeShort: 'Troca de tamanho pelo WhatsApp',
+  },
   hero: {
     kicker: 'Coleção Verão 27',
     // Título gigante da capa (uma palavra por linha no celular)
@@ -35,9 +54,10 @@ export const site = {
   campaigns: {
     blackFriday: { img: '/campanha/black-friday.jpg', focus: '68% center', alt: 'Rapaz de puffer preta sentado numa mureta no centro de São Paulo à noite' },
     verao: {
-      img: '/campanha/verao-27.jpg', focus: '45% center', alt: 'Dois amigos no Minhocão com jaqueta track verde, jorts e boné trucker',
-      kicker: 'Coleção Verão 27', title: 'Verão 27',
-      text: 'Jaqueta track, jorts baggy e jeans de perna larga. 17 peças novas.',
+      // ⚠️ Foto provisória: trocar pela foto real da marca assim que o Kelvin mandar.
+      img: '/campanha/verao-27.jpg', focus: '45% center', alt: 'Dois amigos na rua vestindo streetwear',
+      kicker: 'Street Dreams', title: 'Street Dreams',
+      text: 'Streetwear para o dia a dia na rua.',
     },
     drop: {
       img: '/campanha/drop-concreto.jpg', focus: '50% center', alt: 'Modelo de moletom cinza e calça cargo preta diante de prédio de concreto',

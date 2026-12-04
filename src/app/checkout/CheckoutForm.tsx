@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { site } from '@/content/site';
+import { commerce, track } from '@/lib/pixel';
 import { useCart } from '@/components/CartProvider';
 import { ProductArt } from '@/components/ProductArt';
 import { installments, money } from '@/lib/pricing';
@@ -29,6 +31,13 @@ function fieldError(name: string, v: string): string {
 export function CheckoutForm() {
   const { lines, totals: t, config, count, clear, sync } = useCart();
   useEffect(() => { sync(); }, [sync]);
+  // Pixel: InitiateCheckout uma vez, quando o carrinho já carregou
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !lines.length) return;
+    started.current = true;
+    track('InitiateCheckout', commerce(lines.map((l) => ({ id: l.slug, qty: l.qty, priceCents: l.priceCents }))));
+  }, [lines]);
   const saved = lines.reduce((s, l) => s + Math.max(0, (l.fullPriceCents ?? l.priceCents) - l.priceCents) * l.qty, 0); // confere preço e estoque antes de pagar
   const [method, setMethod] = useState<Method>('PIX');
   const [busy, setBusy] = useState(false);
@@ -143,7 +152,7 @@ export function CheckoutForm() {
 
         <div className="co-ship">
           <span className="co-ship__dot" aria-hidden />
-          <div><strong>Correios</strong><small>Postagem em até 2 dias úteis após o pagamento · rastreio por e-mail</small></div>
+          <div><strong>Correios</strong><small>{site.policies.shippingShort}</small></div>
           <b>{t.shipping ? money(t.shipping) : 'Grátis'}</b>
         </div>
 
@@ -161,7 +170,7 @@ export function CheckoutForm() {
         <button className="btn btn--block co-pay" disabled={busy}>{busy ? 'Processando…' : method === 'PIX' ? `Gerar Pix · ${money(t.pixTotal)}` : `Ir para pagamento · ${money(t.total)}`}</button>
         <ul className="co-trust">
           <li>Pagamento protegido pelo Mercado Pago</li>
-          <li>Troca grátis em 30 dias</li>
+          <li>{site.policies.exchangeShort}</li>
           <li>Ajuda no WhatsApp</li>
         </ul>
         <p className="co-legal">Ao finalizar você concorda com a política de trocas. Seus dados são usados só para entrega e nota fiscal.</p>

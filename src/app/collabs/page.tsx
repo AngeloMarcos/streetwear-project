@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
@@ -10,6 +11,7 @@ export const metadata: Metadata = { title: 'Collabs', description: 'Edições li
 
 /** Collab no estilo Kith: campanha em tela cheia, texto editorial e as peças em grade */
 export default async function CollabsPage() {
+  if (!site.sections.collab) notFound(); // seção desligada em site.ts
   const c = site.campaigns.collab;
   const products = await listProducts({ tags: { has: 'collab' } });
   const post = site.journal.find((j) => j.kicker === 'Collab');

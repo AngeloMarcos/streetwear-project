@@ -1,4 +1,5 @@
 'use client';
+import { site } from '@/content/site';
 
 import Link from 'next/link';
 import { useCart } from './CartProvider';
@@ -25,7 +26,7 @@ export function CartDrawer() {
           {!lines.length ? (
             <div className="empty">
               <p className="empty__title">Seu carrinho está vazio.</p>
-              <p className="muted">Ele está esperando o próximo drop.</p>
+              <p className="muted">Escolha suas peças na loja.</p>
               <Link className="btn" href="/loja?tag=novo" onClick={close}>Ver novidades</Link>
             </div>
           ) : (
@@ -68,7 +69,7 @@ export function CartDrawer() {
               <div className="muted small"><span>ou {n}x de {money(Math.round(t.total / n))} sem juros</span></div>
             </div>
             <Link className="btn btn--block" href="/checkout" onClick={close}>Finalizar compra · {money(t.total)}</Link>
-            <p className="drawer__note">Pix, cartão em até {config.maxInstallments}x ou boleto · troca grátis em 30 dias</p>
+            <p className="drawer__note">Pix, cartão em até {config.maxInstallments}x ou boleto · {site.policies.exchangeShort.toLowerCase()}</p>
           </div>
         )}
       </aside>

@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { getBf, listBlackFriday } from '@/lib/products';
 import { Campaign } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
-import { Dateline } from '@/components/Dateline';
 import { site } from '@/content/site';
 import { ShopGrid } from '@/components/ShopGrid';
 import { ProductCard } from '@/components/ProductCard';
@@ -19,7 +18,7 @@ export default async function BlackFridayPage() {
     return (
       <section className="section" style={{ textAlign: 'center', padding: '80px 16px' }}>
         <h1 className="section__title">A Black Friday acabou.</h1>
-        <p className="muted" style={{ margin: '12px 0 24px' }}>Valeu por colar. Os próximos drops saem toda quinta às 11h.</p>
+        <p className="muted" style={{ margin: '12px 0 24px' }}>Valeu por colar. As peças continuam na loja.</p>
         <Link className="btn" href="/loja">Ver a loja</Link>
       </section>
     );
@@ -36,7 +35,6 @@ export default async function BlackFridayPage() {
   const live = bf.phase === 'live';
   return (
     <div className="ed-home">
-      <Dateline />
       <Campaign
         first
         img={site.campaigns.blackFriday.img}
@@ -52,7 +50,7 @@ export default async function BlackFridayPage() {
         <li><b>Sem cupom</b><span>o desconto já sai no preço</span></li>
         <li><b>+{shopConfig.pixDiscountPercent}% no Pix</b><span>em cima do preço da Black</span></li>
         <li><b>Até {shopConfig.maxInstallments}x sem juros</b><span>no cartão</span></li>
-        <li><b>Troca grátis</b><span>em até 30 dias</span></li>
+        <li><b>Troca de tamanho</b><span>pelo WhatsApp</span></li>
       </ul>
 
       {bf.phase === 'live' ? (

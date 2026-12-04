@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
@@ -14,6 +15,7 @@ export const metadata: Metadata = { title: 'Drop', description: 'Drop toda quint
 
 /** Drop no estilo Supreme (preview): foto da campanha, contagem e um mosaico das peças bloqueadas */
 export default async function DropPage() {
+  if (!site.sections.drop) notFound(); // seção desligada em site.ts
   const c = site.campaigns.drop;
   const drop = await getUpcomingDrop();
 

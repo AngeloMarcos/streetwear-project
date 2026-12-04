@@ -47,8 +47,8 @@ export function SignupPopup({ blackFriday, maxPercent }: { blackFriday: boolean;
     <div className="popup" role="dialog" aria-modal="false" aria-label="Entrar na lista">
       <button className="icon-btn popup__close" onClick={close} aria-label="Fechar">✕</button>
       <span className="mono">{blackFriday ? 'Black Friday' : `Lista ${site.name}`}</span>
-      <p className="popup__title">{blackFriday ? <>Até {maxPercent}% off.<br />Fica sabendo primeiro.</> : <>Drop toda quinta.<br />Fica sabendo antes.</>}</p>
-      <p className="small">{blackFriday ? 'A gente manda o aviso no minuto em que a Black Friday abrir. Sem spam.' : 'Aviso de drop 1h antes de todo mundo. Sem spam, prometido.'}</p>
+      <p className="popup__title">{blackFriday ? <>Até {maxPercent}% off.<br />Fica sabendo primeiro.</> : <>Peça nova chegou?<br />Fica sabendo antes.</>}</p>
+      <p className="small">{blackFriday ? 'A gente manda o aviso no minuto em que a Black Friday abrir. Sem spam.' : 'Aviso de novidades e promoções por e-mail. Sem spam, prometido.'}</p>
       <div onSubmit={() => setTimeout(close, 800)}>
         <EmailForm source={blackFriday ? 'black-friday' : 'popup'} placeholder="seu@email.com" button="Quero" className="popup__form" />
       </div>
