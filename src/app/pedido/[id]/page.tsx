@@ -54,7 +54,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           {demo && <PixBox id={o.id} token={o.accessToken} code="" base64={null} amount={money(o.totalCents)} expiresAt={null} demo onlySimulate />}
         </div>
       )}
-      {o.status === 'PAID' && <p style={{ margin: '16px 0', maxWidth: 560 }}>Pagamento confirmado. Vamos separar e enviar — o código de rastreio aparece aqui e chega no seu e-mail.</p>}
+      {o.status === 'PAID' && <p style={{ margin: '16px 0', maxWidth: 560 }}>Pagamento confirmado. Vamos separar e enviar — o código de rastreio aparece aqui, então guarde o link desta página.{o.phone && ' O rastreio vai também pelo WhatsApp.'}</p>}
       {o.status === 'CANCELED' && <p style={{ margin: '16px 0' }}>Este pedido foi cancelado (pagamento não concluído). Os itens voltaram pro estoque.</p>}
 
       <div className="order-summary">
