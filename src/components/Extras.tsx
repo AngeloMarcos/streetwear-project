@@ -10,6 +10,7 @@ import { useCart } from './CartProvider';
 import { EmailForm } from './Forms';
 import { ProductArt } from './ProductArt';
 import { ProductCard } from './ProductCard';
+import { Rail } from './Rail';
 import { site } from '@/content/site';
 
 const store = {
@@ -71,10 +72,9 @@ export function RecentlyViewed({ slug }: { slug: string }) {
   }, [slug]);
   if (!items.length) return null;
   return (
-    <section className="strip strip--recent">
-      <div className="strip__head"><h3>Vistos recentemente</h3></div>
-      <div className="strip__row">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-    </section>
+    <Rail title="Vistos recentemente" className="strip--recent">
+      {items.map((p) => <ProductCard key={p.id} p={p} />)}
+    </Rail>
   );
 }
 

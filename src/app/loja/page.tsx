@@ -4,6 +4,7 @@ import type { Prisma } from '@prisma/client';
 import { CATEGORIES, TYPES } from '@/lib/config';
 import { listProducts } from '@/lib/products';
 import { ShopGrid } from '@/components/ShopGrid';
+import { site } from '@/content/site';
 
 type SP = Promise<{ cat?: string; tag?: string; q?: string; tipo?: string }>;
 
@@ -36,7 +37,7 @@ export default async function Shop({ searchParams }: { searchParams: SP }) {
             {chip('/loja', 'Tudo', !sp.cat && !sp.tag && !sp.q && !sp.tipo)}
             {chip('/loja?tag=novo', 'Novidades', sp.tag === 'novo')}
             {Object.entries(CATEGORIES).map(([k, l]) => chip(`/loja?cat=${k}`, l, sp.cat === k))}
-            {chip('/loja?tag=collab', 'Collabs', sp.tag === 'collab')}
+            {site.sections.collab && chip('/loja?tag=collab', 'Collabs', sp.tag === 'collab')}
           </div>
         </div>
       </section>

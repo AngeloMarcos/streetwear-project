@@ -9,6 +9,7 @@ import { installments, money, pixPrice } from '@/lib/pricing';
 import { ProductArt } from '@/components/ProductArt';
 import { ProductStrip } from '@/components/Campaign';
 import { AddToCart } from '@/components/AddToCart';
+import { Gallery } from '@/components/Gallery';
 import { TrackViewContent } from '@/components/MetaPixel';
 import { ShippingCalc } from '@/components/Forms';
 import { RecentlyViewed, ShareButton } from '@/components/Extras';
@@ -61,12 +62,16 @@ export default async function ProductPage({ params }: { params: Params }) {
     <>
       {/* Página de produto no estilo Carhartt WIP (fotos em grade, cinza) + Kith (painel fixo, linhas finas) */}
       <section className="pdp pdp--ed">
-        {/* com fotos: uma por quadro, sem repetir; sem fotos: as 3 vistas do desenho */}
-        <div className={`pdp__gallery ${p.images.length === 1 ? 'pdp__gallery--1' : ''}`}>
-          <div><ProductArt product={p} /></div>
-          {(p.images.length === 0 || p.images.length > 1) && <div><ProductArt product={p} view={1} /></div>}
-          {(p.images.length === 0 || p.images.length > 2) && <div className="pdp__wide"><ProductArt product={p} view={2} /></div>}
-        </div>
+        {/* com fotos: todas, na ordem do admin (a 1ª é a peça); sem fotos: as 3 vistas do desenho */}
+        {(() => {
+          const views = p.images.length
+            ? p.images.map((src, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <span key={src} className="art"><img src={src} alt={`${p.name} ${p.colorName}, foto ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} /></span>
+              ))
+            : ([0, 1, 2] as const).map((v) => <ProductArt key={v} product={p} view={v} />);
+          return <Gallery slides={views} thumbs={views} name={`${p.name} ${p.colorName}`} />;
+        })()}
         <div className="pdp__info">
           <nav className="crumbs" aria-label="Você está em">
             <Link href="/">Início</Link><span>›</span><Link href={`/loja?cat=${p.category}`}>{CATEGORIES[p.category]}</Link><span>›</span><Link href={`/loja?tipo=${p.type}`}>{TYPES[p.type]?.plural ?? TYPES[p.type]?.label}</Link>

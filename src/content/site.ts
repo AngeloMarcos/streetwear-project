@@ -56,7 +56,8 @@ export const site = {
     verao: {
       // ⚠️ Foto provisória: trocar pela foto real da marca assim que o Kelvin mandar.
       img: '/campanha/verao-27.jpg', focus: '45% center', alt: 'Dois amigos na rua vestindo streetwear',
-      kicker: 'Street Dreams', title: 'Street Dreams',
+      // Título grande da abertura da home: uma linha por item
+      kicker: 'Street Dreams', title: ['Feito', 'pra rua.'],
       text: 'Streetwear para o dia a dia na rua.',
     },
     drop: {
@@ -160,5 +161,6 @@ export const site = {
   },
   // Dados da empresa (obrigatórios por lei em loja online). Preencha antes de publicar; vazios não aparecem.
   company: { legalName: '', cnpj: '', address: '', email: '' },
-  social: { instagram: 'https://instagram.com/', tiktok: 'https://tiktok.com/', whatsapp: 'https://wa.me/5511916772455' },
+  // Perfis da marca. Vazio = o link não aparece (antes apontavam para instagram.com e tiktok.com genéricos).
+  social: { instagram: '', tiktok: '', whatsapp: 'https://wa.me/5511916772455' },
 };

@@ -8,6 +8,7 @@ import './bf27.css';
 import './home.css';
 import './editorial.css';
 import './focus.css';
+import './sd-premium.css';
 import { CartProvider } from '@/components/CartProvider';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Header, Logo } from '@/components/Header';
@@ -17,7 +18,7 @@ import { shopConfig, siteUrl } from '@/lib/config';
 import { site } from '@/content/site';
 import { getBf } from '@/lib/products';
 import { MetaPixel } from '@/components/MetaPixel';
-import { money } from '@/lib/pricing';
+import { announcementItems } from '@/lib/announce';
 
 // Todas as páginas leem estoque/preço do banco a cada acesso
 export const dynamic = 'force-dynamic';
@@ -41,17 +42,7 @@ export const viewport: Viewport = { themeColor: '#ffffff' };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const bf = await getBf();
   // Faixa do topo montada a partir do .env (nunca prometer o que a loja não cumpre)
-  const base = [
-    `FRETE GRÁTIS ACIMA DE ${money(shopConfig.freeShippingCents).replace(/,00$/, '').toUpperCase()}`,
-    `${shopConfig.pixDiscountPercent}% OFF NO PIX`,
-    `ATÉ ${shopConfig.maxInstallments}X SEM JUROS`,
-    ...site.announcements,
-  ];
-  const list = bf.phase === 'live'
-    ? [`BLACK FRIDAY · ATÉ ${bf.maxPercent}% OFF`, `SÓ ATÉ ${bf.endLabel}`, ...base]
-    : bf.phase === 'teaser'
-      ? [`BLACK FRIDAY ${bf.startLabel} · ATÉ ${bf.maxPercent}% OFF`, ...base]
-      : base;
+  const list = announcementItems(bf).map((a) => a.toUpperCase());
   const ann = [...list, ...list];
   return (
     <html lang="pt-BR" className={`${archivo.variable} ${geist.variable} ${serif.variable} ${mono.variable}`}>
@@ -119,7 +110,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 {site.company.address && ` · ${site.company.address}`}
               </span>
               <span><Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos de uso</Link></span>
-              <span><a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a></span>
+              {(site.social.instagram || site.social.tiktok) && (
+                <span>
+                  {site.social.instagram && <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>}
+                  {site.social.instagram && site.social.tiktok && ' · '}
+                  {site.social.tiktok && <a href={site.social.tiktok} target="_blank" rel="noopener">TikTok</a>}
+                </span>
+              )}
             </div>
             <div className="footer__mark" aria-hidden>{site.name}</div>
           </footer>

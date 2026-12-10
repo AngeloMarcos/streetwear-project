@@ -1,11 +1,10 @@
-import Link from 'next/link';
 import { site } from '@/content/site';
 import { getBf, getUpcomingDrop, listBestSellers, listBlackFriday, listProducts } from '@/lib/products';
-import { Campaign, ProductStrip } from '@/components/Campaign';
+import { Campaign, Hero, Marquee, ProductStrip } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
-import { ProductCard } from '@/components/ProductCard';
 import { EmailForm } from '@/components/Forms';
-import { shopConfig } from '@/lib/config';
+import { CATEGORIES, shopConfig } from '@/lib/config';
+import { announcementItems } from '@/lib/announce';
 import { money } from '@/lib/pricing';
 
 /** Home editorial: campanha em tela cheia e faixas de peças. Drop, collab e lookbook só aparecem se ligados em site.sections. */
@@ -19,7 +18,7 @@ export default async function Home() {
     on.drop ? getUpcomingDrop() : Promise.resolve(null),
     on.collab ? listProducts({ tags: { has: 'collab' } }, 6) : Promise.resolve([]),
     listBestSellers(6),
-    listProducts(undefined, 18),
+    listProducts(undefined, 60),
   ]);
   const bfOn = bf.phase !== 'off';
   const live = bf.phase === 'live';
@@ -46,16 +45,29 @@ export default async function Home() {
         </>
       )}
 
-      <Campaign
-        first={!bfOn}
-        img={c.verao.img}
-        focus={c.verao.focus}
-        alt={c.verao.alt}
-        kicker={c.verao.kicker}
-        title={c.verao.title}
-        text={c.verao.text}
-        actions={[{ href: '/loja', label: 'Comprar' }, ...(on.lookbook ? [{ href: '/lookbook', label: 'Lookbook' }] : [])]}
-      />
+      {bfOn ? (
+        <Campaign
+          img={c.verao.img}
+          focus={c.verao.focus}
+          alt={c.verao.alt}
+          kicker={c.verao.kicker}
+          title={c.verao.title.join(' ')}
+          text={c.verao.text}
+          actions={[{ href: '/loja?tag=novo', label: 'Ver novidades' }, { href: '/loja', label: 'Ver tudo' }]}
+        />
+      ) : (
+        <Hero
+          img={c.verao.img}
+          focus={c.verao.focus}
+          alt={c.verao.alt}
+          kicker={c.verao.kicker}
+          title={c.verao.title}
+          text={c.verao.text}
+          primary={{ href: '/loja?tag=novo', label: 'Ver novidades' }}
+          secondary={{ href: '/loja', label: 'Ver tudo' }}
+        />
+      )}
+      <Marquee items={announcementItems(bf, [site.policies.exchangeShort])} />
       {newIn.length > 0 && <ProductStrip title="Chegou agora" href="/loja?tag=novo" products={newIn} />}
 
       {on.drop && (
@@ -99,12 +111,10 @@ export default async function Home() {
       )}
       {best.length > 0 && <ProductStrip title="Mais vendidos" href="/loja" products={best} />}
 
-      {rest.length > 0 && (
-        <section className="ed-shop">
-          <div className="strip__head"><h3>Loja</h3><Link href="/loja">Ver tudo</Link></div>
-          <div className="ed-grid">{rest.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-        </section>
-      )}
+      {/* O resto da loja em trilhos por categoria (antes era uma terceira grade igual às de cima) */}
+      {Object.entries(CATEGORIES).map(([k, label]) => (
+        <ProductStrip key={k} title={label} href={`/loja?cat=${k}`} products={rest.filter((p) => p.category === k)} />
+      ))}
 
       {/* Condições da loja: só o que vale de verdade (vem do .env e de site.policies) */}
       <section className="ed-values" aria-label="Como comprar">

@@ -2,6 +2,7 @@ import { db } from './db';
 import type { Prisma } from '@prisma/client';
 import { cache } from 'react';
 import { TYPES } from './config';
+import { site } from '@/content/site';
 import { bfInfo, bfPercentFor, blackFriday, offPercentNow, salePriceCents } from './promo';
 
 const withVariants = { variants: { orderBy: { sort: 'asc' } } } satisfies Prisma.ProductInclude;
@@ -52,10 +53,12 @@ export const toDTO = (p: ProductFull): ProductDTO => ({
   sizes: p.variants.map((v) => ({ id: v.id, size: v.size, available: v.stock > 0, stock: v.stock })),
 });
 
-/** Produtos à venda agora (ativos e com drop já liberado) */
+/** Produtos à venda agora (ativos e com drop já liberado).
+ *  Peças marcadas como collab só aparecem quando a seção collab estiver ligada em site.ts. */
 const live = (): Prisma.ProductWhereInput => ({
   active: true,
   OR: [{ dropAt: null }, { dropAt: { lte: new Date() } }],
+  ...(site.sections.collab ? {} : { NOT: { tags: { has: 'collab' } } }),
 });
 
 export async function listProducts(where: Prisma.ProductWhereInput = {}, take?: number) {
