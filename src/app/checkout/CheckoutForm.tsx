@@ -132,7 +132,7 @@ export function CheckoutForm() {
         <h2 className="co-h">Contato</h2>
         <div className="form">
           <label className="field full">E-mail<input {...inv('email')} required type="email" name="email" autoComplete="email" placeholder="voce@email.com" />{err('email')}</label>
-          <p className="co-hint full">O pedido e o código de rastreio chegam neste e-mail.</p>
+          <p className="co-hint full">Depois de finalizar, você acompanha o pedido e o rastreio na página do pedido: guarde o link dela. Com o celular preenchido, o rastreio vai também pelo WhatsApp.</p>
           <label className="field full">Nome completo<input {...inv('name')} required name="name" autoComplete="name" />{err('name')}</label>
           <label className="field">Celular<input name="phone" inputMode="tel" autoComplete="tel" placeholder="(11) 90000-0000" onChange={(e) => (e.target.value = maskPhone(e.target.value))} /></label>
           <label className="field">CPF<input {...inv('cpf')} required name="cpf" inputMode="numeric" placeholder="000.000.000-00" maxLength={14} onChange={(e) => (e.target.value = maskCPF(e.target.value))} />{err('cpf')}</label>
