@@ -4,6 +4,7 @@ const num = (v: string | undefined, d: number) => (v && !Number.isNaN(Number(v))
 export const shopConfig = {
   freeShippingCents: num(process.env.FREE_SHIPPING_CENTS, 29900),
   shippingCents: num(process.env.SHIPPING_CENTS, 2490),
+  shippingPostDays: num(process.env.SHIPPING_POST_DAYS, 0), // 0 = não mostra prazo
   pixDiscountPercent: num(process.env.PIX_DISCOUNT_PERCENT, 5),
   maxInstallments: num(process.env.MAX_INSTALLMENTS, 6),
   minInstallmentCents: 3000,

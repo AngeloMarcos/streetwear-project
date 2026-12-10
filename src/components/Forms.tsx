@@ -25,7 +25,7 @@ export function EmailForm({ source, placeholder, button, className, light }: { s
   );
 }
 
-/** Estimativa de frete na página do produto (regra simples por região do CEP) */
+/** Frete na página do produto: valor fixo do .env, sem prazo inventado por região */
 export function ShippingCalc() {
   const { config } = useCart();
   const [cep, setCep] = useState('');
@@ -34,10 +34,10 @@ export function ShippingCalc() {
     <>
       <form className="shipping-calc" onSubmit={(e) => {
         e.preventDefault();
-        const d = cep.replace(/\D/g, '');
-        if (d.length !== 8) { setResult('CEP inválido.'); return; }
-        const near = d.startsWith('0') || d.startsWith('1');
-        setResult(<>PAC: {near ? '3–5' : '6–10'} dias úteis · {money(config.shippingCents)}<br />SEDEX: {near ? '1–2' : '3–5'} dias úteis · {money(Math.round(config.shippingCents * 1.8))}<br /><b>Grátis acima de {money(config.freeShippingCents)}</b></>);
+        if (cep.replace(/\D/g, '').length !== 8) { setResult('CEP inválido.'); return; }
+        const days = config.shippingPostDays;
+        setResult(<>Frete: {money(config.shippingCents)}<br /><b>Grátis acima de {money(config.freeShippingCents)}</b>
+          {days > 0 && <><br />Postagem em até {days} {days === 1 ? 'dia útil' : 'dias úteis'} após a confirmação do pagamento</>}</>);
       }}>
         <input inputMode="numeric" maxLength={9} placeholder="Seu CEP" aria-label="CEP" value={cep}
           onChange={(e) => setCep(e.target.value.replace(/\D/g, '').slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'))} />
