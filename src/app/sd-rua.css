@@ -183,3 +183,4 @@ body { background: var(--rua-paper); color: var(--rua-ink); }
 .popup .mono { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; border-radius: 0; background: var(--rua-tape) !important; color: var(--rua-ink) !important; }
 .popup input, .popup button { border-radius: 0 !important; }
 .popup button[type='submit'], .popup__form button { font-family: var(--rua-font); font-weight: 800; font-stretch: 75%; text-transform: uppercase; }
+.chip.is-active { background: none !important; color: var(--rua-ink) !important; }
