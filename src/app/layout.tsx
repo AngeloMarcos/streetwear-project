@@ -9,6 +9,7 @@ import './home.css';
 import './editorial.css';
 import './focus.css';
 import './sd-premium.css';
+import './sd-loja.css';
 import { CartProvider } from '@/components/CartProvider';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Header, Logo } from '@/components/Header';
@@ -57,7 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className={`announce ${bf.phase === 'live' ? 'announce--bf' : ''}`} aria-label="Avisos">
             <div className="announce__track">{ann.map((a, i) => <span key={i}>{a}</span>)}</div>
           </div>
-          <Suspense fallback={<header className="pill" />}>
+          <Suspense fallback={<header className="sd-head" />}>
             <Header blackFriday={bf.phase !== 'off'} />
           </Suspense>
           </SiteChrome>

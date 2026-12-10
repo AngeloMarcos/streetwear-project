@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ProductDTO } from '@/lib/products';
 import { ProductCard } from './ProductCard';
 import { Rail } from './Rail';
+import { ProductArt } from './ProductArt';
 
 type Action = { href: string; label: string };
 
@@ -49,18 +50,46 @@ export function Hero({ img, alt, focus = 'center', kicker, title, text, primary,
   img: string; alt: string; focus?: string; kicker?: string; title: string[]; text?: string;
   primary: Action; secondary?: Action;
 }) {
+  // Referência Nike: foto de campanha inteira, e o título grande centralizado logo abaixo dela
   return (
-    <section className="hero-sd">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hero-sd__img" src={img} alt={alt} style={{ objectPosition: focus }} loading="eager" fetchPriority="high" />
-      <div className="hero-sd__body">
-        {kicker && <p className="hero-sd__kicker">{kicker}</p>}
-        <h1 className="hero-sd__title">{title.map((l) => <span key={l}>{l}</span>)}</h1>
-        {text && <p className="hero-sd__text">{text}</p>}
-        <div className="hero-sd__actions">
-          <Link href={primary.href} className="hero-sd__btn hero-sd__btn--solid">{primary.label}</Link>
-          {secondary && <Link href={secondary.href} className="hero-sd__btn">{secondary.label}</Link>}
+    <section className="sd-hero">
+      <Link href={primary.href} className="sd-hero__media" tabIndex={-1} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img} alt="" style={{ objectPosition: focus }} loading="eager" fetchPriority="high" />
+      </Link>
+      <div className="sd-hero__body">
+        {kicker && <p className="sd-hero__kicker">{kicker}</p>}
+        <h1 className="sd-hero__title">{title.join(' ')}</h1>
+        {text && <p className="sd-hero__text">{text}</p>}
+        <div className="sd-hero__actions">
+          <Link href={primary.href} className="sd-btn">{primary.label}</Link>
+          {secondary && <Link href={secondary.href} className="sd-btn">{secondary.label}</Link>}
         </div>
+      </div>
+      <span className="sr-only">{alt}</span>
+    </section>
+  );
+}
+
+/** Blocos de categoria (referência Nike "Compre por categoria"): foto grande e o nome com botão embaixo */
+export function CategoryTiles({ items }: { items: { href: string; label: string; img?: string; product?: ProductDTO }[] }) {
+  const list = items.filter((i) => i.img || i.product);
+  if (!list.length) return null;
+  return (
+    <section className="sd-cats" aria-labelledby="sd-cats-title">
+      <h2 id="sd-cats-title" className="sd-section-title">Compre por categoria</h2>
+      <div className={`sd-cats__grid sd-cats__grid--${list.length}`}>
+        {list.map((i) => (
+          <Link key={i.href} href={i.href} className="sd-cat">
+            <span className="sd-cat__img">
+              {i.product ? <ProductArt product={i.product} /> : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={i.img} alt="" loading="lazy" />
+              )}
+            </span>
+            <span className="sd-cat__label"><span className="sd-btn sd-btn--light">{i.label}</span></span>
+          </Link>
+        ))}
       </div>
     </section>
   );

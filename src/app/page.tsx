@@ -1,6 +1,6 @@
 import { site } from '@/content/site';
 import { getBf, getUpcomingDrop, listBestSellers, listBlackFriday, listProducts } from '@/lib/products';
-import { Campaign, Hero, Marquee, ProductStrip } from '@/components/Campaign';
+import { Campaign, CategoryTiles, Hero, Marquee, ProductStrip } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
 import { EmailForm } from '@/components/Forms';
 import { CATEGORIES, shopConfig } from '@/lib/config';
@@ -69,6 +69,12 @@ export default async function Home() {
       )}
       <Marquee items={announcementItems(bf, [site.policies.exchangeShort])} />
       {newIn.length > 0 && <ProductStrip title="Chegou agora" href="/loja?tag=novo" products={newIn} />}
+      {/* Uma peça com foto de cada categoria ilustra o bloco (troca sozinho quando o Kelvin subir fotos novas) */}
+      <CategoryTiles items={Object.entries(CATEGORIES).map(([k, label]) => ({
+        href: `/loja?cat=${k}`, label,
+        product: all.find((p) => p.category === k && p.images.length > 0 && !newIn.slice(0, 4).some((n) => n.id === p.id))
+          ?? all.find((p) => p.category === k && p.images.length > 0) ?? all.find((p) => p.category === k),
+      }))} />
 
       {on.drop && (
         <Campaign

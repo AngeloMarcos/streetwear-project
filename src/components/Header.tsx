@@ -106,46 +106,51 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
 
   return (
     <>
-      {/* Menu em pílula flutuante (Palace / Baw) */}
-      <header className="pill">
+      {/* Cabeçalho branco fixo no topo (referência: Nike): marca à esquerda, categorias no meio, busca e sacola à direita */}
+      <header className="sd-head">
         <Logo />
-        <nav className="pill__nav" aria-label="Principal">
-          {navLink('/loja', 'Loja')}
+        <nav className="sd-head__nav" aria-label="Principal">
           {navLink('/loja?tag=novo', 'Novidades')}
+          {CAT_KEYS.map((cat) => <span key={cat}>{navLink(`/loja?cat=${cat}`, CATEGORIES[cat])}</span>)}
           {site.sections.drop && navLink('/drop', 'Drop')}
           {site.sections.lookbook && navLink('/lookbook', 'Lookbook')}
           {site.sections.collab && navLink('/collabs', 'Collabs')}
-          {navLink('/ajuda', 'Ajuda')}
-          {blackFriday && navLink('/black-friday', 'Black Friday', 'pill__bf')}
+          {blackFriday && navLink('/black-friday', 'Black Friday', 'sd-head__bf')}
         </nav>
-        <button className="pill__btn pill__search" aria-label="Buscar" onClick={() => setSearch(!search)}>Busca</button>
-        <button className="pill__btn" aria-label={`Abrir carrinho (${count} itens)`} onClick={() => setOpen(true)}>
-          <span className="pill__label">Carrinho</span> <span className={`pill__count ${bump ? 'bump' : ''}`}>{count}</span>
-        </button>
-        <button className="pill__btn pill__menu" aria-label={menu ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-          {menu ? 'Fechar' : 'Menu'}
-        </button>
+        <div className="sd-head__tools">
+          <button className="sd-head__search" aria-label="Buscar" onClick={() => setSearch(!search)}>
+            <svg viewBox="0 0 24 24" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <span>Buscar</span>
+          </button>
+          <button className="sd-head__icon" aria-label={`Abrir sacola (${count} itens)`} onClick={() => setOpen(true)}>
+            <svg viewBox="0 0 24 24" aria-hidden><path d="M5 8h14l-1.2 12H6.2z" /><path d="M9 8V6.5a3 3 0 016 0V8" /></svg>
+            {count > 0 && <span className={`sd-head__count ${bump ? 'bump' : ''}`}>{count}</span>}
+          </button>
+          <button className="sd-head__icon sd-head__menu" aria-label={menu ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <svg viewBox="0 0 24 24" aria-hidden>{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+          </button>
+        </div>
       </header>
 
       {search && <SearchBar onClose={() => setSearch(false)} />}
 
-      {/* Menu do celular: lista simples em fundo preto (Supreme) */}
-      <aside className={`mobile-menu ${menu ? 'is-open' : ''}`} aria-hidden={!menu}>
+      {/* Menu do celular: gaveta branca com os links grandes */}
+      <aside className={`sd-drawer ${menu ? 'is-open' : ''}`} aria-hidden={!menu}>
         <nav>
-          {blackFriday && <Link href="/black-friday" tabIndex={tab}>black friday</Link>}
-          <Link href="/loja?tag=novo" tabIndex={tab}>novidades</Link>
-          <Link href="/loja" tabIndex={tab}>loja</Link>
-          {CAT_KEYS.map((cat) => (
-            <Link key={cat} href={`/loja?cat=${cat}`} tabIndex={tab} className="mobile-menu__sub">— {CATEGORIES[cat].toLowerCase()}</Link>
-          ))}
-          {site.sections.drop && <Link href="/drop" tabIndex={tab}>drop da semana</Link>}
-          {site.sections.lookbook && <Link href="/lookbook" tabIndex={tab}>lookbook</Link>}
-          {site.sections.collab && <Link href="/collabs" tabIndex={tab}>collabs</Link>}
-          {site.sections.blog && <Link href="/blog" tabIndex={tab}>blog</Link>}
-          {site.sections.sobre && <Link href="/sobre" tabIndex={tab}>sobre</Link>}
-          <Link href="/ajuda" tabIndex={tab}>ajuda</Link>
-          <button type="button" tabIndex={tab} onClick={() => { setMenu(false); setSearch(true); }}>busca</button>
+          {blackFriday && <Link href="/black-friday" tabIndex={tab}>Black Friday</Link>}
+          <Link href="/loja?tag=novo" tabIndex={tab}>Novidades</Link>
+          {CAT_KEYS.map((cat) => <Link key={cat} href={`/loja?cat=${cat}`} tabIndex={tab}>{CATEGORIES[cat]}</Link>)}
+          <Link href="/loja" tabIndex={tab}>Ver tudo</Link>
+          {site.sections.drop && <Link href="/drop" tabIndex={tab}>Drop da semana</Link>}
+          {site.sections.lookbook && <Link href="/lookbook" tabIndex={tab}>Lookbook</Link>}
+          {site.sections.collab && <Link href="/collabs" tabIndex={tab}>Collabs</Link>}
+          {site.sections.sobre && <Link href="/sobre" tabIndex={tab}>Sobre</Link>}
         </nav>
+        <div className="sd-drawer__foot">
+          <button type="button" tabIndex={tab} onClick={() => { setMenu(false); setSearch(true); }}>Buscar</button>
+          <Link href="/ajuda" tabIndex={tab}>Ajuda, trocas e envio</Link>
+          <a href={site.social.whatsapp} target="_blank" rel="noopener" tabIndex={tab}>Falar no WhatsApp</a>
+        </div>
       </aside>
     </>
   );
