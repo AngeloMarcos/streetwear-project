@@ -3,6 +3,7 @@ import type { ProductDTO } from '@/lib/products';
 import { ProductCard } from './ProductCard';
 import { ProductArt } from './ProductArt';
 import { ProductStrip } from './Campaign';
+import { IndexHero, type IndexItem } from './IndexHero';
 
 /* As 3 direções do pedido 29 (o Kelvin escolhe uma): mesma loja, mesmo código, só muda a home e o tema.
    A · Drop (Supreme, Corteiz, Palace) · B · Campanha (Kith, Stüssy, Aimé Leon Dore, Nike) · C · Coleção (Kith, Adidas). */
@@ -10,21 +11,29 @@ import { ProductStrip } from './Campaign';
 
 const withPhoto = (list: ProductDTO[]) => [...list.filter((p) => p.images.length > 0), ...list.filter((p) => p.images.length === 0)];
 
-/* ---------------- A · Drop ---------------- */
-export function HomeDrop({ products, newCount, cats }: { products: ProductDTO[]; newCount: number; cats: [string, string][] }) {
+/* ---------------- A · Rua (Supreme / Palace) ---------------- */
+export function HomeRua({ index, products, cats }: { index: IndexItem[]; products: ProductDTO[]; cats: [string, string][] }) {
   return (
-    <div className="t-drop">
-      <div className="t-drop__bar">
-        <Link href="/loja?tag=novo">{newCount} peças novas na loja</Link>
-      </div>
-      <nav className="t-drop__filters" aria-label="Categorias">
-        <Link href="/loja" className="is-active">Tudo</Link>
-        {cats.map(([k, label]) => <Link key={k} href={`/loja?cat=${k}`}>{label}</Link>)}
-      </nav>
-      <div className="t-drop__grid">
-        {withPhoto(products).map((p) => <ProductCard key={p.id} p={p} />)}
-      </div>
+    <div className="rua-home">
+      <IndexHero items={index} />
+      <RuaGrid products={withPhoto(products)} cats={cats} active="" />
     </div>
+  );
+}
+
+/** Grade densa da loja (padrão Palace): filtros em texto e peças em quadrados cinza, nome e preço por cima ao passar o mouse */
+export function RuaGrid({ products, cats, active }: { products: ProductDTO[]; cats: [string, string][]; active: string }) {
+  return (
+    <section className="rua-shop">
+      <nav className="rua-cats" aria-label="Categorias">
+        <Link href="/loja" className={active === '' ? 'is-on' : ''}>Tudo</Link>
+        <Link href="/loja?tag=novo" className={active === 'novo' ? 'is-on' : ''}>Novidades</Link>
+        {cats.map(([k, label]) => <Link key={k} href={`/loja?cat=${k}`} className={active === k ? 'is-on' : ''}>{label}</Link>)}
+      </nav>
+      <div className="rua-grid">
+        {products.map((p) => <ProductCard key={p.id} p={p} />)}
+      </div>
+    </section>
   );
 }
 

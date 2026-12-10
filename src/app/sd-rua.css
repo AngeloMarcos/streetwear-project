@@ -1,0 +1,185 @@
+/* =====================================================================
+   DIREÇÃO "RUA" · 10/12/2026 · padrão Supreme / Palace, com marca própria.
+   Preto e branco, peças em quadrado cinza, letra condensada em caixa alta, cantos retos.
+   Marca: STREET DREAMS numa faixa amarela de demarcação (não é caixa vermelha nem pílula preta).
+   Fica por último: vale para a loja inteira.
+   ===================================================================== */
+:root {
+  --rua-ink: #000;
+  --rua-paper: #fff;
+  --rua-tile: #f0f0f0;
+  --rua-grey: #8c8c8c;
+  --rua-line: #e2e2e2;
+  --rua-tape: #ffd400;
+  --rua-head: 48px;
+  --sd-head-h: var(--rua-head);
+  --rua-pad: 16px;
+  --rua-font: var(--font-archivo), 'Arial Narrow', Arial, sans-serif;
+}
+body { background: var(--rua-paper); color: var(--rua-ink); }
+
+/* Texto de interface: condensado, pesado, caixa alta (Palace/Supreme) */
+.rua-ui, .sd-head__nav a, .sd-head__txt, .rua-cats a, .sd-card__name, .sd-card__price,
+.pdp--ed .crumbs, .pdp--ed .label-row, .pdp--ed summary, .footer h4, .chip, .shop-head h1,
+.drawer__head h3, .sd-drawer nav a, .sd-drawer__foot a, .sd-drawer__foot button, .t-news h2 {
+  font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; letter-spacing: .01em;
+}
+
+/* ---------- Marca: a faixa ---------- */
+.logo__word, .sd-head .logo__word {
+  display: inline-block; background: var(--rua-tape); color: var(--rua-ink);
+  font-family: var(--rua-font); font-weight: 900; font-style: italic; font-stretch: 112%;
+  font-size: 15px; line-height: 1; letter-spacing: -.01em; text-transform: uppercase;
+  padding: 6px 10px 5px; transform: rotate(-1.5deg);
+}
+.logo:hover { text-decoration: none; }
+.logo:hover .logo__word { background: var(--rua-ink); color: var(--rua-tape); }
+
+/* ---------- Cabeçalho só com texto ---------- */
+.sd-head, html[data-tema] .sd-head { height: var(--rua-head); padding: 0 var(--rua-pad); background: #fff; border-bottom: 0; grid-template-columns: auto 1fr auto; gap: 24px; }
+.sd-head__nav { justify-content: flex-start; gap: 18px; }
+.sd-head__nav a, html[data-tema] .sd-head__nav a { height: auto; padding: 0; border: 0; font-size: 13px; color: var(--rua-grey); }
+.sd-head__nav a:hover, .sd-head__nav a.is-active { color: var(--rua-ink); border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.sd-head__tools { gap: 18px; }
+.sd-head__txt { background: none; border: 0; padding: 0; cursor: pointer; font-size: 13px; color: var(--rua-ink); }
+.sd-head__txt:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.sd-head__n.bump { display: inline-block; animation: bump .35s; }
+.sd-head__menu { display: none; }
+.search-wrap { top: calc(var(--rua-head) + 4px); }
+.search input { border-radius: 0; font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; }
+.marquee, .t-drop__bar { display: none; }
+
+/* Gaveta do celular */
+.sd-drawer { inset: var(--rua-head) 0 0 0; padding: 20px var(--rua-pad) 32px; }
+.sd-drawer nav { gap: 0; }
+.sd-drawer nav a { font-size: 34px; line-height: 1.12; font-weight: 800; font-style: italic; }
+.sd-drawer__foot { gap: 12px; }
+.sd-drawer__foot a, .sd-drawer__foot button { font-size: 14px; color: var(--rua-grey); }
+
+/* ---------- Abertura em índice ---------- */
+.rua-index { position: relative; height: calc(100svh - var(--rua-head) - var(--rua-pad)); min-height: 520px; margin: 0 var(--rua-pad); overflow: hidden; background: #111; }
+.rua-index__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.rua-index__media img.is-on { opacity: 1; }
+.rua-index::after { content: ''; position: absolute; inset: 0 45% 0 0; background: linear-gradient(90deg, rgba(0,0,0,.42), transparent); pointer-events: none; }
+.rua-index__list { position: absolute; z-index: 1; left: 24px; bottom: 22px; display: grid; justify-items: start; }
+.rua-index__list a {
+  font-family: var(--rua-font); font-weight: 900; font-style: italic; font-stretch: 75%; text-transform: uppercase;
+  font-size: clamp(34px, 4.6vw, 72px); line-height: .9; letter-spacing: -.01em; color: rgba(255,255,255,.42); transition: color .2s;
+}
+.rua-index__list a.is-on, .rua-index__list a:hover, .rua-index__list a:focus-visible { color: #fff; text-decoration: none; }
+
+/* ---------- Grade densa ---------- */
+.rua-shop { padding: 0 var(--rua-pad) 64px; }
+.rua-cats { display: flex; gap: 18px; overflow-x: auto; padding: 22px 0 14px; scrollbar-width: none; }
+.rua-cats::-webkit-scrollbar { display: none; }
+.rua-cats a { flex: 0 0 auto; font-size: 14px; color: var(--rua-grey); }
+.rua-cats a.is-on, .rua-cats a:hover { color: var(--rua-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.rua-grid, .shop .grid, .ed-grid, .t-drop__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; max-width: none; padding: 0; margin: 0; }
+
+/* Card: quadrado cinza; nome e preço aparecem por cima ao passar o mouse */
+.sd-card, html[data-tema] .sd-card { position: relative; gap: 0; }
+.sd-card .card__img, html[data-tema] .sd-card .card__img { aspect-ratio: 1 / 1; background: var(--rua-tile); border-radius: 0; }
+.sd-card .card__img img { object-fit: cover; }
+.sd-card .quick-add { display: none; }
+.sd-card__info, html[data-tema] .sd-card__info { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; gap: 0; text-align: left; background: rgba(255,255,255,.94); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.sd-card:hover .sd-card__info, .sd-card:focus-within .sd-card__info { opacity: 1; }
+.sd-card__flag, .sd-card__meta, .sd-card__price span { display: none !important; }
+.sd-card__name, html[data-tema] .sd-card__name { font-size: 12.5px; line-height: 1.15; color: var(--rua-ink); }
+.sd-card__price, html[data-tema] .sd-card__price { margin: 2px 0 0; font-size: 12.5px; color: var(--rua-ink); justify-content: flex-start; gap: 6px; }
+.sd-card__price s { color: var(--rua-grey); }
+.sd-card.is-out .card__img { opacity: 1; }
+.sd-card.is-out .card__img::after { content: 'Esgotado'; position: absolute; inset: auto 0 0 0; padding: 6px 10px; background: var(--rua-ink); color: #fff; font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 12px; }
+@media (hover: none) {
+  .sd-card__info, html[data-tema] .sd-card__info { position: static; opacity: 1; background: none; padding: 6px 2px 10px; }
+}
+
+/* Carrosséis que sobraram (Combina com, vistos por último) no mesmo padrão */
+.strip, .sd-rail { padding: 28px 0 8px; }
+.strip__head { padding: 0 var(--rua-pad) 12px; }
+.strip__head h3 { font-family: var(--rua-font); font-weight: 800; font-style: italic; font-stretch: 75%; text-transform: uppercase; font-size: 22px; }
+.strip__head a { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 13px; }
+.strip__row { grid-auto-columns: calc((100% - 5 * 4px - 2 * var(--rua-pad)) / 6); gap: 4px; padding: 0 var(--rua-pad); }
+.sd-rail__arrows button { border-radius: 0; width: 36px; height: 36px; background: #fff; border: 1px solid var(--rua-ink); }
+.sd-rail__bar { display: none; }
+
+/* ---------- Página da loja ---------- */
+.shop-head { padding: 18px var(--rua-pad) 0; }
+.shop-head h1 { font-size: 13px; color: var(--rua-grey); }
+.chips { gap: 18px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 8px 0 4px; }
+.chip, .chip:hover { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: var(--rua-grey) !important; font-size: 14px; }
+.chip.is-active, .chip:hover { color: var(--rua-ink) !important; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.shop-toolbar { padding: 6px var(--rua-pad) 10px; }
+.select { border-radius: 0; font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 13px; }
+.shop { padding: 0 var(--rua-pad) 64px; }
+.result-count { font-family: var(--rua-font); font-stretch: 75%; text-transform: uppercase; font-size: 12px; color: var(--rua-grey); }
+.result-count + br { display: none; }
+
+/* ---------- Página de produto ---------- */
+.pdp--ed { grid-template-columns: minmax(0, 1fr) 380px; gap: 0 40px; padding: 0 var(--rua-pad) 56px; }
+.gal__slide, .gal__thumb { background: var(--rua-tile); border-radius: 0 !important; }
+.gal__thumb.is-active::after { border-radius: 0; }
+.pdp--ed .gal { top: calc(var(--rua-head) + 8px); }
+.pdp--ed .pdp__info { top: calc(var(--rua-head) + 16px); gap: 18px; padding-top: 16px; }
+.pdp--ed .crumbs { font-size: 12px; color: var(--rua-grey); }
+.pdp--ed .pdp__title { font-family: var(--rua-font); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: 30px; line-height: 1; letter-spacing: 0; }
+.pdp--ed .pdp__title .card__new { display: inline; font-size: 13px; vertical-align: middle; background: var(--rua-tape); color: var(--rua-ink); padding: 2px 6px; margin-left: 6px; font-style: italic; }
+.pdp--ed .pdp__price { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; font-size: 20px; margin-top: 10px; }
+.pdp__pay { font-size: 13px; color: var(--rua-grey); }
+.pdp--ed .label-row { font-size: 13px; }
+.pdp--ed .label-row .link-btn { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 12px; color: var(--rua-grey); }
+.pdp--ed .sizes { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 4px; }
+.pdp--ed .size { height: 44px; border-radius: 0; border: 1px solid var(--rua-line); font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 14px; }
+.pdp--ed .size:hover:not(:disabled) { border-color: var(--rua-ink); }
+.pdp--ed .size.is-active { background: var(--rua-ink); color: #fff; border-color: var(--rua-ink); }
+.pdp--ed .size:disabled { background: #fff; color: #c8c8c8; text-decoration: line-through; }
+.pdp--ed .btn--block, .pdp--ed #comprar, .btn--pick, .sticky-buy .btn { height: 52px; border-radius: 0 !important; background: var(--rua-ink) !important; border-color: var(--rua-ink) !important; color: #fff !important; font-family: var(--rua-font); font-weight: 800; font-stretch: 75%; text-transform: uppercase; font-size: 15px; letter-spacing: .02em; }
+.pdp--ed .variant { border-radius: 0; }
+.pdp--ed .trust { font-family: var(--rua-font); font-weight: 600; font-stretch: 75%; text-transform: uppercase; font-size: 12px; color: var(--rua-grey); gap: 2px; }
+.pdp--ed details { padding: 14px 0; border-color: var(--rua-line); }
+.pdp--ed summary { font-size: 14px; }
+.pdp--ed details p, .pdp--ed details ul { font-size: 14px; }
+
+/* ---------- Botões, sacola e checkout ---------- */
+.btn, .sd-btn, .drawer .btn, .checkout .co-pay, .t-news button, .ed-news button { border-radius: 0 !important; font-family: var(--rua-font); font-weight: 800; font-stretch: 75%; text-transform: uppercase; letter-spacing: .02em; }
+.t-news input, .ed-news input, .checkout input, .checkout select { border-radius: 0 !important; }
+.drawer__head h3 { font-size: 18px; }
+
+/* ---------- Rodapé ---------- */
+.footer { border-top: 1px solid var(--rua-ink); padding: 28px var(--rua-pad) 20px; }
+.footer h4 { font-size: 13px; }
+.footer__grid a:not(.logo) { font-family: var(--rua-font); font-weight: 600; font-stretch: 75%; text-transform: uppercase; font-size: 13px; }
+.footer__mark { font-family: var(--rua-font); font-weight: 900; font-style: italic; font-stretch: 112%; text-transform: uppercase; }
+.t-news { border-top: 1px solid var(--rua-line); padding: 24px var(--rua-pad); }
+.t-news h2 { font-size: 15px; }
+
+/* WhatsApp no mesmo tom da loja */
+.wa-float { background: var(--rua-ink) !important; width: 46px; height: 46px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1200px) { .rua-grid, .shop .grid, .ed-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1024px) {
+  .sd-head, html[data-tema] .sd-head { grid-template-columns: 1fr auto; }
+  .sd-head__nav { display: none; }
+  .sd-head__menu { display: inline; }
+  .pdp--ed { grid-template-columns: minmax(0, 1fr); padding: 0 0 48px; }
+  .pdp--ed .pdp__info { padding: 16px var(--rua-pad) 0; }
+  .strip__row { grid-auto-columns: 38%; }
+}
+@media (max-width: 760px) {
+  :root { --rua-pad: 10px; }
+  .sd-head__busca { display: none; }
+  .rua-grid, .shop .grid, .ed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .rua-index { height: 74svh; min-height: 440px; }
+  .rua-index__list { left: 14px; bottom: 14px; }
+  .rua-index__list a { font-size: 38px; }
+  .strip__row { grid-auto-columns: 46%; }
+  .pdp--ed .pdp__title { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .rua-index__media img { transition: none; } }
+
+/* Pop-up da lista no mesmo padrão */
+.popup { border-radius: 0 !important; border: 1px solid var(--rua-ink); box-shadow: none; }
+.popup__title { font-family: var(--rua-font) !important; font-weight: 900; font-style: italic; font-stretch: 75%; text-transform: uppercase; font-size: 26px !important; line-height: .95; }
+.popup .mono { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; border-radius: 0; background: var(--rua-tape) !important; color: var(--rua-ink) !important; }
+.popup input, .popup button { border-radius: 0 !important; }
+.popup button[type='submit'], .popup__form button { font-family: var(--rua-font); font-weight: 800; font-stretch: 75%; text-transform: uppercase; }

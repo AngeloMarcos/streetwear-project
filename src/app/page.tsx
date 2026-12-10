@@ -4,7 +4,7 @@ import { getBf, getProductsBySlugs, listBestSellers, listBlackFriday, listProduc
 import { Campaign, ProductStrip } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
 import { EmailForm } from '@/components/Forms';
-import { HomeCampanha, HomeColecao, HomeDrop } from '@/components/Temas';
+import { HomeCampanha, HomeColecao, HomeRua } from '@/components/Temas';
 import { temaOf } from '@/lib/tema';
 import { CATEGORIES } from '@/lib/config';
 
@@ -54,10 +54,21 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   );
 
   if (tema === 'a') {
+    const skate = all.find((p) => p.category === 'skate' && p.images.length > 0);
     return (
       <div className="ed-home" data-home-tema="a">
         {blackFriday}
-        <HomeDrop products={all} newCount={newIn.length} cats={cats} />
+        <HomeRua
+          cats={cats}
+          products={all}
+          index={[
+            { label: 'Verão 27', href: '/loja?tag=novo', img: c.verao.img, focus: c.verao.focus, alt: c.verao.alt },
+            { label: 'Roupas', href: '/loja?cat=roupas', img: c.drop.img, focus: c.drop.focus, alt: c.drop.alt },
+            { label: 'Acessórios', href: '/loja?cat=acessorios', img: c.lookbook.img, focus: c.lookbook.focus, alt: c.lookbook.alt },
+            ...(skate ? [{ label: 'Skate', href: '/loja?cat=skate', img: skate.images[0], alt: `${skate.name} ${skate.colorName}` }] : []),
+            { label: 'Ver tudo', href: '/loja', img: c.blackFriday.img, focus: c.blackFriday.focus, alt: c.blackFriday.alt },
+          ]}
+        />
       </div>
     );
   }

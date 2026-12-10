@@ -11,6 +11,7 @@ import './focus.css';
 import './sd-premium.css';
 import './sd-loja.css';
 import './sd-temas.css';
+import './sd-rua.css';
 import { CartProvider } from '@/components/CartProvider';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Header, Logo } from '@/components/Header';
@@ -26,7 +27,7 @@ import { announcementItems } from '@/lib/announce';
 export const dynamic = 'force-dynamic';
 
 // Archivo larga (expanded) nos títulos, Geist no texto
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], style: ['normal', 'italic'], variable: '--font-archivo' });
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 // serifa dos títulos de campanha (Kith)
 const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-serif' });

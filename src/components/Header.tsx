@@ -110,7 +110,7 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
     if (fromUrl) document.cookie = `sd_tema=${t}; path=/; max-age=2592000; samesite=lax`;
     document.documentElement.dataset.tema = t;
     setTema(t);
-    setPicker(Boolean(fromUrl ?? fromCookie));
+    setPicker(Boolean(fromUrl));
   }, [params]);
   const isHome = pathname === '/';
 
@@ -125,6 +125,7 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
       <header className={`sd-head ${isHome ? 'sd-head--home' : ''}`}>
         <Logo />
         <nav className="sd-head__nav" aria-label="Principal">
+          {navLink('/loja', 'Tudo')}
           {navLink('/loja?tag=novo', 'Novidades')}
           {CAT_KEYS.map((cat) => <span key={cat}>{navLink(`/loja?cat=${cat}`, CATEGORIES[cat])}</span>)}
           {site.sections.drop && navLink('/drop', 'Drop')}
@@ -133,17 +134,11 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
           {blackFriday && navLink('/black-friday', 'Black Friday', 'sd-head__bf')}
         </nav>
         <div className="sd-head__tools">
-          <button className="sd-head__search" aria-label="Buscar" onClick={() => setSearch(!search)}>
-            <svg viewBox="0 0 24 24" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-            <span>Buscar</span>
+          <button className="sd-head__txt sd-head__busca" onClick={() => setSearch(!search)}>Busca</button>
+          <button className="sd-head__txt" aria-label={`Abrir sacola (${count} itens)`} onClick={() => setOpen(true)}>
+            Sacola <span className={`sd-head__n ${bump ? 'bump' : ''}`}>({count})</span>
           </button>
-          <button className="sd-head__icon" aria-label={`Abrir sacola (${count} itens)`} onClick={() => setOpen(true)}>
-            <svg viewBox="0 0 24 24" aria-hidden><path d="M5 8h14l-1.2 12H6.2z" /><path d="M9 8V6.5a3 3 0 016 0V8" /></svg>
-            {count > 0 && <span className={`sd-head__count ${bump ? 'bump' : ''}`}>{count}</span>}
-          </button>
-          <button className="sd-head__icon sd-head__menu" aria-label={menu ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            <svg viewBox="0 0 24 24" aria-hidden>{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
-          </button>
+          <button className="sd-head__txt sd-head__menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? 'Fechar' : 'Menu'}</button>
         </div>
       </header>
 
