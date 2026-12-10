@@ -1,144 +1,97 @@
+import { cookies } from 'next/headers';
 import { site } from '@/content/site';
-import { getBf, getUpcomingDrop, listBestSellers, listBlackFriday, listProducts } from '@/lib/products';
-import { Campaign, CategoryTiles, Hero, Marquee, ProductStrip } from '@/components/Campaign';
+import { getBf, getProductsBySlugs, listBestSellers, listBlackFriday, listProducts } from '@/lib/products';
+import { Campaign, ProductStrip } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
 import { EmailForm } from '@/components/Forms';
-import { CATEGORIES, shopConfig } from '@/lib/config';
-import { announcementItems } from '@/lib/announce';
-import { money } from '@/lib/pricing';
+import { HomeCampanha, HomeColecao, HomeDrop } from '@/components/Temas';
+import { temaOf } from '@/lib/tema';
+import { CATEGORIES } from '@/lib/config';
 
-/** Home editorial: campanha em tela cheia e faixas de peças. Drop, collab e lookbook só aparecem se ligados em site.sections. */
-export default async function Home() {
+type SP = Promise<{ tema?: string }>;
+
+/** Home em 3 direções (pedido 29): ?tema=a (Drop) | b (Campanha, padrão) | c (Coleção). A escolha fica num cookie. */
+export default async function Home({ searchParams }: { searchParams: SP }) {
+  const sp = await searchParams;
+  const tema = temaOf(sp.tema ?? (await cookies()).get('sd_tema')?.value);
   const c = site.campaigns;
-  const on = site.sections;
-  const [bf, newIn, deals, drop, collab, best, all] = await Promise.all([
+  const [bf, newIn, deals, best, all] = await Promise.all([
     getBf(),
-    listProducts({ tags: { has: 'novo' }, NOT: { tags: { has: 'drop' } } }, 10),
+    listProducts({ tags: { has: 'novo' }, NOT: { tags: { has: 'drop' } } }, 12),
     listBlackFriday(),
-    on.drop ? getUpcomingDrop() : Promise.resolve(null),
-    on.collab ? listProducts({ tags: { has: 'collab' } }, 6) : Promise.resolve([]),
-    listBestSellers(6),
+    listBestSellers(8),
     listProducts(undefined, 60),
   ]);
   const bfOn = bf.phase !== 'off';
   const live = bf.phase === 'live';
-  // "Chegou agora" e "Loja" mostravam as mesmas peças: a grade da loja pula as que já apareceram em cima
-  const shown = new Set([...newIn, ...best].map((p) => p.id));
-  const rest = all.filter((p) => !shown.has(p.id));
+  const cats = Object.entries(CATEGORIES);
+  const photo = (k: string, skip: string[] = []) =>
+    all.find((p) => p.category === k && p.images.length > 0 && !skip.includes(p.id)) ?? all.find((p) => p.category === k);
+  const firstNew = newIn.slice(0, 4).map((p) => p.id);
 
+  const blackFriday = bfOn && (
+    <>
+      <Campaign
+        first
+        img={c.blackFriday.img}
+        focus={c.blackFriday.focus}
+        alt={c.blackFriday.alt}
+        kicker={live ? `Valendo até ${bf.endLabel} às 23h59` : `${bf.startLabel} a ${bf.endLabel}`}
+        title="Black Friday"
+        text={`Até ${bf.maxPercent}% off na loja toda, sem cupom. ${live ? 'O desconto já está no preço.' : 'Os preços caem na sexta à 0h.'}`}
+        extra={<div className="camp__clock"><span>{live ? 'Acaba em' : 'Começa em'}</span><Countdown to={live ? bf.end : bf.start} /></div>}
+        actions={[{ href: '/black-friday', label: live ? 'Ver as ofertas' : 'Ver a prévia' }]}
+      />
+      <ProductStrip title={live ? 'Ofertas' : 'Na Black Friday'} href="/black-friday" products={deals.slice(0, 6)} />
+    </>
+  );
+
+  const news = (
+    <section className="t-news">
+      <h2>Peça nova chegou? Fica sabendo antes.</h2>
+      <EmailForm source="newsletter" placeholder="seu@email.com" button="Assinar" />
+    </section>
+  );
+
+  if (tema === 'a') {
+    return (
+      <div className="ed-home" data-home-tema="a">
+        {blackFriday}
+        <HomeDrop products={all} newCount={newIn.length} cats={cats} />
+      </div>
+    );
+  }
+
+  if (tema === 'c') {
+    return (
+      <div className="ed-home" data-home-tema="c">
+        {blackFriday}
+        <HomeColecao
+          cols={[
+            { img: c.verao.img, focus: c.verao.focus, alt: c.verao.alt, title: site.hero.kicker, href: '/loja?tag=novo', cta: 'Ver a coleção' },
+            { img: c.drop.img, focus: c.drop.focus, alt: c.drop.alt, title: 'Básicos', href: '/loja?cat=roupas', cta: 'Ver os básicos' },
+          ]}
+          styles={site.trends.map((t) => ({ label: t.label, href: t.href, product: all.find((p) => p.slug === t.slug) }))}
+          newIn={newIn}
+          editorial={{ img: c.lookbook.img, focus: c.lookbook.focus, alt: c.lookbook.alt, title: 'Feito pra rua.', href: '/loja' }}
+          best={best}
+        />
+        {news}
+      </div>
+    );
+  }
+
+  const lookProducts = await getProductsBySlugs(site.look.slugs.slice(0, 3));
   return (
-    <div className="ed-home">
-      {bfOn && (
-        <>
-          <Campaign
-            first
-            img={c.blackFriday.img}
-            focus={c.blackFriday.focus}
-            alt={c.blackFriday.alt}
-            kicker={live ? `Valendo até ${bf.endLabel} às 23h59` : `${bf.startLabel} a ${bf.endLabel}`}
-            title="Black Friday"
-            text={`Até ${bf.maxPercent}% off na loja toda, sem cupom. ${live ? 'O desconto já está no preço.' : 'Os preços caem na sexta à 0h.'}`}
-            extra={<div className="camp__clock"><span>{live ? 'Acaba em' : 'Começa em'}</span><Countdown to={live ? bf.end : bf.start} /></div>}
-            actions={[{ href: '/black-friday', label: live ? 'Ver as ofertas' : 'Ver a prévia' }]}
-          />
-          <ProductStrip title={live ? 'Ofertas' : 'Na Black Friday'} href="/black-friday" products={deals.slice(0, 6)} />
-        </>
-      )}
-
-      {bfOn ? (
-        <Campaign
-          img={c.verao.img}
-          focus={c.verao.focus}
-          alt={c.verao.alt}
-          kicker={c.verao.kicker}
-          title={c.verao.title.join(' ')}
-          text={c.verao.text}
-          actions={[{ href: '/loja?tag=novo', label: 'Ver novidades' }, { href: '/loja', label: 'Ver tudo' }]}
-        />
-      ) : (
-        <Hero
-          img={c.verao.img}
-          focus={c.verao.focus}
-          alt={c.verao.alt}
-          kicker={c.verao.kicker}
-          title={c.verao.title}
-          text={c.verao.text}
-          primary={{ href: '/loja?tag=novo', label: 'Ver novidades' }}
-          secondary={{ href: '/loja', label: 'Ver tudo' }}
-        />
-      )}
-      <Marquee items={announcementItems(bf, [site.policies.exchangeShort])} />
-      {newIn.length > 0 && <ProductStrip title="Chegou agora" href="/loja?tag=novo" products={newIn} />}
-      {/* Uma peça com foto de cada categoria ilustra o bloco (troca sozinho quando o Kelvin subir fotos novas) */}
-      <CategoryTiles items={Object.entries(CATEGORIES).map(([k, label]) => ({
-        href: `/loja?cat=${k}`, label,
-        product: all.find((p) => p.category === k && p.images.length > 0 && !newIn.slice(0, 4).some((n) => n.id === p.id))
-          ?? all.find((p) => p.category === k && p.images.length > 0) ?? all.find((p) => p.category === k),
-      }))} />
-
-      {on.drop && (
-        <Campaign
-          img={c.drop.img}
-          focus={c.drop.focus}
-          alt={c.drop.alt}
-          kicker={drop ? `Próximo drop · ${drop.at.toLocaleString('pt-BR', { weekday: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' })}` : c.drop.kicker}
-          title={site.dropName}
-          text={c.drop.text}
-          extra={drop ? <div className="camp__clock"><span>Libera em</span><Countdown to={drop.at.toISOString()} /></div> : undefined}
-          actions={[{ href: '/drop', label: drop ? 'Ver a prévia' : 'Ver o drop' }]}
-        />
-      )}
-
-      {on.collab && (
-        <>
-          <Campaign
-            img={c.collab.img}
-            focus={c.collab.focus}
-            alt={c.collab.alt}
-            kicker={site.collab.kicker}
-            title={`${site.collab.title[0]} × ${site.collab.title[1]}`}
-            text={site.collab.text}
-            actions={[{ href: '/collabs', label: 'Comprar a collab' }, ...(on.blog ? [{ href: '/blog/bastidores-collab-estudio-x', label: 'Bastidores' }] : [])]}
-          />
-          <ProductStrip title="A collab" href="/collabs" products={collab} />
-        </>
-      )}
-
-      {on.lookbook && (
-        <Campaign
-          img={c.lookbook.img}
-          focus={c.lookbook.focus}
-          alt={c.lookbook.alt}
-          kicker={c.lookbook.kicker}
-          title={c.lookbook.title}
-          text={c.lookbook.text}
-          actions={[{ href: '/lookbook', label: 'Ver o lookbook' }]}
-        />
-      )}
-      {best.length > 0 && <ProductStrip title="Mais vendidos" href="/loja" products={best} />}
-
-      {/* O resto da loja em trilhos por categoria (antes era uma terceira grade igual às de cima) */}
-      {Object.entries(CATEGORIES).map(([k, label]) => (
-        <ProductStrip key={k} title={label} href={`/loja?cat=${k}`} products={rest.filter((p) => p.category === k)} />
-      ))}
-
-      {/* Condições da loja: só o que vale de verdade (vem do .env e de site.policies) */}
-      <section className="ed-values" aria-label="Como comprar">
-        <h2 className="ed-values__title">Como comprar</h2>
-        <div><span>01</span><b>{shopConfig.pixDiscountPercent}% off no Pix</b><p>Aprovação na hora, com o desconto já no total.</p></div>
-        <div><span>02</span><b>Até {shopConfig.maxInstallments}x sem juros</b><p>No cartão, pelo Mercado Pago.</p></div>
-        <div><span>03</span><b>Frete grátis acima de {money(shopConfig.freeShippingCents)}</b><p>{site.policies.shippingShort}.</p></div>
-        <div><span>04</span><b>Atendimento no WhatsApp</b><p>{site.policies.exchangeShort}.</p></div>
-      </section>
-
-      <section className="ed-news">
-        <div>
-          <span className="ed-news__kicker">Lista Street Dreams</span>
-          <h2 className="ed-news__title">Peça nova chegou?<br />Fica sabendo antes.</h2>
-          <p>Aviso de novidades e promoções por e-mail. Sem spam.</p>
-        </div>
-        <EmailForm source="newsletter" placeholder="seu@email.com" button="Assinar" />
-      </section>
+    <div className="ed-home" data-home-tema="b">
+      {blackFriday}
+      <HomeCampanha
+        hero={{ img: c.verao.img, focus: c.verao.focus, alt: c.verao.alt, title: c.verao.title.join(' '), text: c.verao.text }}
+        cats={cats.map(([k, label]) => ({ href: `/loja?cat=${k}`, label, product: photo(k, firstNew) }))}
+        best={best}
+        look={{ img: c.lookbook.img, alt: c.lookbook.alt, title: site.look.title, text: site.look.text, products: lookProducts }}
+      />
+      {news}
     </div>
   );
 }

@@ -9,6 +9,7 @@ import type { ProductDTO } from '@/lib/products';
 import { useCart } from './CartProvider';
 import { ProductArt } from './ProductArt';
 import { site } from '@/content/site';
+import { TEMAS, temaOf, type Tema } from '@/lib/tema';
 
 const CAT_KEYS = Object.keys(CATEGORIES);
 
@@ -99,6 +100,20 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [setOpen]);
 
+  // Direção do pedido 29: ?tema=a|b|c troca a loja e fica guardada num cookie
+  const [tema, setTema] = useState<Tema>('b');
+  const [picker, setPicker] = useState(false);
+  useEffect(() => {
+    const fromUrl = params.get('tema');
+    const fromCookie = document.cookie.match(/(?:^|; )sd_tema=([abc])/)?.[1];
+    const t = temaOf(fromUrl ?? fromCookie);
+    if (fromUrl) document.cookie = `sd_tema=${t}; path=/; max-age=2592000; samesite=lax`;
+    document.documentElement.dataset.tema = t;
+    setTema(t);
+    setPicker(Boolean(fromUrl ?? fromCookie));
+  }, [params]);
+  const isHome = pathname === '/';
+
   const tab = menu ? 0 : -1;
   const navLink = (href: string, label: string, cls = '') => (
     <Link href={href} className={`${cls} ${current === href ? 'is-active' : ''}`}>{label}</Link>
@@ -107,7 +122,7 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
   return (
     <>
       {/* Cabeçalho branco fixo no topo (referência: Nike): marca à esquerda, categorias no meio, busca e sacola à direita */}
-      <header className="sd-head">
+      <header className={`sd-head ${isHome ? 'sd-head--home' : ''}`}>
         <Logo />
         <nav className="sd-head__nav" aria-label="Principal">
           {navLink('/loja?tag=novo', 'Novidades')}
@@ -131,6 +146,15 @@ export function Header({ blackFriday = false }: { blackFriday?: boolean }) {
           </button>
         </div>
       </header>
+
+      {picker && (
+        <nav className="tema-pick" aria-label="Direção do visual">
+          <span>Direção</span>
+          {(Object.keys(TEMAS) as Tema[]).map((t) => (
+            <a key={t} href={`/?tema=${t}`} className={tema === t ? 'is-active' : ''}>{t.toUpperCase()} · {TEMAS[t]}</a>
+          ))}
+        </nav>
+      )}
 
       {search && <SearchBar onClose={() => setSearch(false)} />}
 

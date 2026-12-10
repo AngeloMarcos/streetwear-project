@@ -10,6 +10,7 @@ import './editorial.css';
 import './focus.css';
 import './sd-premium.css';
 import './sd-loja.css';
+import './sd-temas.css';
 import { CartProvider } from '@/components/CartProvider';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Header, Logo } from '@/components/Header';
