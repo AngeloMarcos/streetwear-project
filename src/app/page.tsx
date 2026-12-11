@@ -63,6 +63,17 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           cats={cats}
           products={all}
           hot={best.length >= 4 ? best : newIn}
+          duo={[
+            { img: c.verao.img, focus: c.verao.focus, alt: c.verao.alt, kicker: 'Coleção nova', title: 'Verão 27', href: '/loja?tag=novo', cta: 'Comprar' },
+            { img: c.drop.img, focus: c.drop.focus, alt: c.drop.alt, kicker: 'Básicos', title: 'Pra usar todo dia', href: '/loja?cat=roupas', cta: 'Comprar' },
+          ]}
+          tabs={[
+            { label: 'Mais vendidos', href: '/loja', products: best },
+            { label: 'Novidades', href: '/loja?tag=novo', products: newIn },
+            { label: 'Roupas', href: '/loja?cat=roupas', products: all.filter((p) => p.category === 'roupas' && p.images.length > 0).slice(0, 10) },
+            { label: 'Acessórios', href: '/loja?cat=acessorios', products: all.filter((p) => p.category === 'acessorios' && p.images.length > 0).slice(0, 10) },
+          ]}
+          styles={site.trends.map((t) => ({ label: t.label, href: t.href, product: all.find((p) => p.slug === t.slug) }))}
           feature={{
             img: c.lookbook.img, focus: c.lookbook.focus, alt: c.lookbook.alt,
             kicker: site.hero.kicker, title: 'Feito pra rua.', text: `${site.hero.text.split('.')[0]}.`,

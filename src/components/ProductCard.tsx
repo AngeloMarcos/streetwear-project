@@ -6,6 +6,7 @@ import { money, pixPrice } from '@/lib/pricing';
 import { TYPES } from '@/lib/config';
 import { ProductArt } from './ProductArt';
 import { useCart } from './CartProvider';
+import { FavButton } from './FavButton';
 
 /** Card no estilo das referências (Nike): foto grande em fundo cinza-claro e, embaixo,
  *  o aviso em verde (Novo, Últimas peças), o nome, o tipo e a cor, e o preço. */
@@ -21,6 +22,7 @@ export function ProductCard({ p }: { p: ProductDTO }) {
         <ProductArt product={p} />
         <ProductArt product={p} view={1} />
       </Link>
+      <FavButton p={p} />
       {!soldOut && (
         <div className="quick-add" aria-label="Adicionar rápido">
           {p.sizes.map((s) => (

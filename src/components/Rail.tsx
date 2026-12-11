@@ -5,8 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** Trilho de produtos: fila horizontal com setas no computador, arrasto no celular
  *  e uma barra fina mostrando onde você está. O card seguinte aparece cortado, para convidar a arrastar. */
-export function Rail({ title, href, linkLabel = 'Ver tudo', className = '', children }: {
-  title: string; href?: string; linkLabel?: string; className?: string; children: React.ReactNode;
+export function Rail({ title, href, linkLabel = 'Ver tudo', className = '', sub, children }: {
+  title: string; href?: string; linkLabel?: string; className?: string; sub?: React.ReactNode; children: React.ReactNode;
 }) {
   const row = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ start: true, end: false, pos: 0, size: 1 });
@@ -98,6 +98,7 @@ export function Rail({ title, href, linkLabel = 'Ver tudo', className = '', chil
           )}
         </div>
       </div>
+      {sub}
       <div className="strip__row" ref={row}>{children}</div>
       {!fits && (
         <div className="sd-rail__bar" aria-hidden>

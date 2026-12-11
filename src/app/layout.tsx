@@ -20,7 +20,7 @@ import { SignupPopup, WhatsAppButton } from '@/components/Extras';
 import { SiteChrome } from '@/components/SiteChrome';
 import { shopConfig, siteUrl } from '@/lib/config';
 import { site } from '@/content/site';
-import { getBf } from '@/lib/products';
+import { getBf, listProducts } from '@/lib/products';
 import { MetaPixel } from '@/components/MetaPixel';
 import { announcementItems } from '@/lib/announce';
 
@@ -44,7 +44,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const bf = await getBf();
+  const [bf, catalog] = await Promise.all([getBf(), listProducts(undefined, 200)]);
+  // Tipos que têm peça na loja, para o menu grande do cabeçalho (nunca mostrar link que dá em página vazia)
+  const menuTypes = [...new Set(catalog.map((p) => p.type))];
   // Faixa do topo montada a partir do .env (nunca prometer o que a loja não cumpre)
   const list = announcementItems(bf).map((a) => a.toUpperCase());
   const ann = [...list, ...list];
@@ -62,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="announce__track">{ann.map((a, i) => <span key={i}>{a}</span>)}</div>
           </div>
           <Suspense fallback={<header className="sd-head" />}>
-            <Header blackFriday={bf.phase !== 'off'} />
+            <Header blackFriday={bf.phase !== 'off'} menuTypes={menuTypes} />
             <Fx />
           </Suspense>
           </SiteChrome>

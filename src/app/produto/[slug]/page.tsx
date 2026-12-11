@@ -1,3 +1,4 @@
+import { FavButton } from '@/components/FavButton';
 import { site } from '@/content/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -111,6 +112,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </div>
 
           <AddToCart p={p} apparel={p.category === 'roupas'} />
+          <FavButton p={p} wide />
           <TrackViewContent id={p.slug} priceCents={p.priceCents} name={p.name} />
 
           <ul className="trust">

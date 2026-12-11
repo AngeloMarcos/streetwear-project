@@ -5,6 +5,7 @@ import { ProductArt } from './ProductArt';
 import { ProductStrip } from './Campaign';
 import { IndexHero, type IndexItem } from './IndexHero';
 import { Feature, StreetPlates, TapeBands } from './RuaMarca';
+import { ClubBand, DuoTiles, StyleTiles, TabRail } from './Marcas';
 
 /* As 3 direções do pedido 29 (o Kelvin escolhe uma): mesma loja, mesmo código, só muda a home e o tema.
    A · Drop (Supreme, Corteiz, Palace) · B · Campanha (Kith, Stüssy, Aimé Leon Dore, Nike) · C · Coleção (Kith, Adidas). */
@@ -13,8 +14,11 @@ import { Feature, StreetPlates, TapeBands } from './RuaMarca';
 const withPhoto = (list: ProductDTO[]) => [...list.filter((p) => p.images.length > 0), ...list.filter((p) => p.images.length === 0)];
 
 /* ---------------- A · Rua (Supreme / Palace) ---------------- */
-export function HomeRua({ index, products, cats, hot, plates, brand, info, feature }: {
+export function HomeRua({ index, products, cats, hot, plates, brand, info, feature, duo, tabs, styles }: {
   index: IndexItem[]; products: ProductDTO[]; cats: [string, string][]; hot: ProductDTO[];
+  duo?: React.ComponentProps<typeof DuoTiles>['items'];
+  tabs?: React.ComponentProps<typeof TabRail>['tabs'];
+  styles?: React.ComponentProps<typeof StyleTiles>['items'];
   feature?: React.ComponentProps<typeof Feature>;
   plates: { kind: string; name: string; href: string; product?: ProductDTO }[]; brand: string[]; info: string[];
 }) {
@@ -22,16 +26,19 @@ export function HomeRua({ index, products, cats, hot, plates, brand, info, featu
     <div className="rua-home">
       <IndexHero items={index} video="/campanha/abertura.mp4" poster="/campanha/abertura-poster.jpg" />
       <TapeBands brand={brand} info={info} />
-      {hot.length > 0 && <ProductStrip title="Em alta" href="/loja" products={hot} />}
+      {duo && duo.length === 2 && <DuoTiles items={duo} />}
+      {tabs ? <TabRail title="Em alta" tabs={tabs} /> : hot.length > 0 && <ProductStrip title="Em alta" href="/loja" products={hot} />}
       <StreetPlates items={plates} />
+      {styles && <StyleTiles title="Compre por estilo" items={styles} />}
       {feature && feature.products.length >= 2 && <Feature {...feature} />}
-      <RuaGrid products={withPhoto(products)} cats={cats} active="" />
+      <RuaGrid products={withPhoto(products).slice(0, 12)} total={products.length} cats={cats} active="" />
+      <ClubBand />
     </div>
   );
 }
 
 /** Grade densa da loja (padrão Palace): filtros em texto e peças em quadrados cinza, nome e preço por cima ao passar o mouse */
-export function RuaGrid({ products, cats, active }: { products: ProductDTO[]; cats: [string, string][]; active: string }) {
+export function RuaGrid({ products, cats, active, total }: { products: ProductDTO[]; cats: [string, string][]; active: string; total?: number }) {
   return (
     <section className="rua-shop">
       <h2 className="rua-h2">Toda a loja</h2>
@@ -43,6 +50,7 @@ export function RuaGrid({ products, cats, active }: { products: ProductDTO[]; ca
       <div className="rua-grid">
         {products.map((p) => <ProductCard key={p.id} p={p} />)}
       </div>
+      {total && total > products.length && <div className="rua-more"><Link href="/loja" className="sd-pill sd-pill--dark">Ver todas as {total} peças</Link></div>}
     </section>
   );
 }
