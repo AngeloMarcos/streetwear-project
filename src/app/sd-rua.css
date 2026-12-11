@@ -278,3 +278,89 @@ body { background: var(--rua-paper); color: var(--rua-ink); }
   .rua-tape__run { animation: none; }
   .sd-drawer nav a { transition: none; }
 }
+
+/* =====================================================================
+   CARROSSEL, LAYOUT E EFEITOS (10/12, "melhorar layout, carrossel e efeitos")
+   ===================================================================== */
+/* ---------- Carrossel no padrão Nike: cards grandes, info embaixo, arrastar ---------- */
+.sd-rail { padding: 48px 0 12px; }
+.sd-rail .strip__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.sd-rail__tools { display: flex; align-items: center; gap: 14px; }
+.sd-rail__arrows { display: flex; gap: 6px; }
+.sd-rail__arrows button, html[data-tema] .sd-rail__arrows button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--rua-tile); display: grid; place-items: center; transition: background .2s, transform .2s; }
+.sd-rail__arrows button:hover:not(:disabled) { background: #000; color: #fff; transform: scale(1.06); }
+.sd-rail__arrows button:disabled { opacity: .35; }
+.sd-rail__arrows svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.sd-rail .strip__row { grid-auto-columns: calc((100% - 2 * var(--rua-pad) - 3 * 8px) / 3.3); gap: 8px; cursor: grab; scroll-behavior: smooth; user-select: none; }
+.sd-rail .strip__row.is-drag { cursor: grabbing; scroll-behavior: auto; scroll-snap-type: none; }
+.sd-rail .strip__row.is-drag a { pointer-events: none; }
+.sd-rail .sd-card .card__img { aspect-ratio: 4 / 5; }
+.sd-rail .sd-card__info, html[data-tema] .sd-rail .sd-card__info { position: static; opacity: 1; transform: none; background: none; padding: 12px 2px 4px; }
+.sd-rail .sd-card__name { font-size: 15px; }
+.sd-rail .sd-card__price { font-size: 15px; margin-top: 4px; }
+.sd-rail__bar { display: block !important; height: 3px; margin: 22px var(--rua-pad) 0; background: var(--rua-line); position: relative; overflow: hidden; }
+.sd-rail__bar span { display: block; height: 100%; background: #000; transition: transform .2s linear; }
+/* segunda foto aparece ao passar o mouse (quando existe) */
+.sd-card .card__img .art + .art { opacity: 0; transition: opacity .35s; }
+.sd-card:hover .card__img .art + .art { opacity: 1; }
+
+/* ---------- Destaque da coleção ---------- */
+.rua-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; margin: 56px var(--rua-pad) 0; }
+.rua-feature__media { position: relative; display: block; min-height: 620px; overflow: hidden; background: #111; }
+.rua-feature__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+.rua-feature.fx-in .rua-feature__media img, .fx-off .rua-feature__media img { transform: scale(1); }
+.rua-feature__tape { top: 24px; left: 24px; right: auto; }
+.rua-feature__body { background: var(--rua-tile); padding: 40px 36px; display: grid; align-content: center; gap: 14px; }
+.rua-feature__title { font-family: var(--rua-font); font-weight: 900; font-style: italic; font-stretch: 75%; text-transform: uppercase; font-size: clamp(48px, 6vw, 96px); line-height: .85; letter-spacing: -.015em; }
+.rua-feature__body > p { font-size: 15px; color: #444; max-width: 40ch; }
+.rua-feature__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.rua-feature__item { display: grid; gap: 6px; color: #000; }
+.rua-feature__item:hover { text-decoration: none; }
+.rua-feature__img { position: relative; aspect-ratio: 1; background: #fff; overflow: hidden; }
+.rua-feature__img .art, .rua-feature__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.rua-feature__item:hover .rua-feature__img img { transform: scale(1.06); }
+.rua-feature__name { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 12.5px; }
+.rua-feature__cta { justify-self: start; margin-top: 8px; height: 48px; padding: 0 28px; display: inline-flex; align-items: center; background: #000; color: #fff; }
+.rua-feature__cta:hover { background: var(--rua-tape); color: #000; text-decoration: none; }
+
+/* ---------- Ritmo entre seções ---------- */
+.rua-plates { padding-top: 56px; }
+.rua-shop .rua-h2 { padding-top: 64px; }
+.rua-tapes { margin-top: 28px; }
+
+/* ---------- Efeitos de rolagem ---------- */
+.fx-on .fx { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.fx-on .fx.fx-in { opacity: 1; transform: none; }
+.fx-on .rua-grid > *, .fx-on .strip__row > *, .fx-on .rua-plates__grid > *, .fx-on .rua-feature__grid > * { opacity: 0; transform: translateY(26px); transition: opacity .6s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .6s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+.fx-on .rua-grid > .fx-in, .fx-on .strip__row > .fx-in, .fx-on .rua-plates__grid > .fx-in, .fx-on .rua-feature__grid > .fx-in { opacity: 1; transform: none; }
+/* fitas entram "esticando" */
+.fx-on .rua-tapes .rua-tape--yellow { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.7,0,.2,1) .1s; }
+.fx-on .rua-tapes .rua-tape--black { clip-path: inset(0 0 0 100%); transition: clip-path 1s cubic-bezier(.7,0,.2,1) .3s; }
+.fx-on .rua-tapes.fx-in .rua-tape { clip-path: inset(0 0 0 0); }
+.fx-on .rua-tapes.fx { transform: none; }
+
+/* Parallax da abertura */
+.rua-index__video, .rua-index__media img { transform: translateY(calc(var(--sy, 0) * .35px)) scale(1.08); will-change: transform; }
+.rua-index__list { transform: translateY(calc(var(--sy, 0) * -.12px)); }
+
+/* Cabeçalho some ao descer, volta ao subir */
+.sd-head { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.head-up .sd-head { transform: translateY(-100%); }
+
+@media (max-width: 1024px) {
+  .sd-rail .strip__row { grid-auto-columns: 44%; }
+  .rua-feature { grid-template-columns: 1fr; }
+  .rua-feature__media { min-height: 0; aspect-ratio: 16 / 10; }
+  .rua-feature__grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .sd-rail .strip__row { grid-auto-columns: 72%; }
+  .sd-rail__arrows { display: none; }
+  .rua-feature__body { padding: 28px 18px; }
+  .rua-feature__media { aspect-ratio: 4 / 5; }
+  .rua-feature__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rua-index__video, .rua-index__media img, .rua-index__list { transform: none; }
+  .head-up .sd-head { transform: none; }
+}

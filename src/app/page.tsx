@@ -63,6 +63,12 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           cats={cats}
           products={all}
           hot={best.length >= 4 ? best : newIn}
+          feature={{
+            img: c.lookbook.img, focus: c.lookbook.focus, alt: c.lookbook.alt,
+            kicker: site.hero.kicker, title: 'Feito pra rua.', text: `${site.hero.text.split('.')[0]}.`,
+            href: '/loja?tag=novo', cta: 'Ver a coleção',
+            products: newIn.filter((p) => p.images.length > 0).slice(0, 4),
+          }}
           brand={['Street Dreams', 'Feito pra rua', 'São Paulo', '011']}
           info={announcementItems(bf, [site.policies.exchangeShort])}
           plates={[

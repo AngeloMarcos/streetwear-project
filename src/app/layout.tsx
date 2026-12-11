@@ -1,3 +1,4 @@
+import { Fx } from '@/components/Fx';
 import type { Metadata, Viewport } from 'next';
 import { Archivo, Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import Link from 'next/link';
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
           <Suspense fallback={<header className="sd-head" />}>
             <Header blackFriday={bf.phase !== 'off'} />
+            <Fx />
           </Suspense>
           </SiteChrome>
           <main id="conteudo">{children}</main>

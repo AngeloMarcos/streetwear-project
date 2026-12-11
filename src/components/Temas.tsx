@@ -4,7 +4,7 @@ import { ProductCard } from './ProductCard';
 import { ProductArt } from './ProductArt';
 import { ProductStrip } from './Campaign';
 import { IndexHero, type IndexItem } from './IndexHero';
-import { StreetPlates, TapeBands } from './RuaMarca';
+import { Feature, StreetPlates, TapeBands } from './RuaMarca';
 
 /* As 3 direções do pedido 29 (o Kelvin escolhe uma): mesma loja, mesmo código, só muda a home e o tema.
    A · Drop (Supreme, Corteiz, Palace) · B · Campanha (Kith, Stüssy, Aimé Leon Dore, Nike) · C · Coleção (Kith, Adidas). */
@@ -13,8 +13,9 @@ import { StreetPlates, TapeBands } from './RuaMarca';
 const withPhoto = (list: ProductDTO[]) => [...list.filter((p) => p.images.length > 0), ...list.filter((p) => p.images.length === 0)];
 
 /* ---------------- A · Rua (Supreme / Palace) ---------------- */
-export function HomeRua({ index, products, cats, hot, plates, brand, info }: {
+export function HomeRua({ index, products, cats, hot, plates, brand, info, feature }: {
   index: IndexItem[]; products: ProductDTO[]; cats: [string, string][]; hot: ProductDTO[];
+  feature?: React.ComponentProps<typeof Feature>;
   plates: { kind: string; name: string; href: string; product?: ProductDTO }[]; brand: string[]; info: string[];
 }) {
   return (
@@ -23,6 +24,7 @@ export function HomeRua({ index, products, cats, hot, plates, brand, info }: {
       <TapeBands brand={brand} info={info} />
       {hot.length > 0 && <ProductStrip title="Em alta" href="/loja" products={hot} />}
       <StreetPlates items={plates} />
+      {feature && feature.products.length >= 2 && <Feature {...feature} />}
       <RuaGrid products={withPhoto(products)} cats={cats} active="" />
     </div>
   );

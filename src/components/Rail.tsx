@@ -33,6 +33,45 @@ export function Rail({ title, href, linkLabel = 'Ver tudo', className = '', chil
     return () => { el.removeEventListener('scroll', measure); ro.disconnect(); };
   }, [measure]);
 
+  // Arrastar com o mouse (no celular o dedo já rola sozinho); um arrasto não vira clique no card
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    let down = false, moved = false, x0 = 0, s0 = 0;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 6) { moved = true; el.classList.add('is-drag'); }
+      if (moved) el.scrollLeft = s0 - dx;
+    };
+    const onUp = () => {
+      if (!down) return;
+      down = false; el.classList.remove('is-drag');
+      if (moved) {
+        // solta no card mais próximo
+        const card = el.firstElementChild as HTMLElement | null;
+        const step = card ? card.getBoundingClientRect().width + 8 : 0;
+        if (step) el.scrollTo({ left: Math.round(el.scrollLeft / step) * step, behavior: 'smooth' });
+      }
+    };
+    const onClick = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    el.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    el.addEventListener('click', onClick, true);
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+    return () => {
+      el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      el.removeEventListener('click', onClick, true);
+    };
+  }, []);
+
   const go = (dir: 1 | -1) => {
     const el = row.current;
     if (!el) return;
@@ -42,7 +81,7 @@ export function Rail({ title, href, linkLabel = 'Ver tudo', className = '', chil
   const fits = state.size >= 1;
 
   return (
-    <section className={`strip sd-rail ${className}`}>
+    <section className={`strip sd-rail fx ${className}`}>
       <div className="strip__head">
         <h3>{title}</h3>
         <div className="sd-rail__tools">
