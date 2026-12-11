@@ -4,6 +4,7 @@ import { ProductCard } from './ProductCard';
 import { ProductArt } from './ProductArt';
 import { ProductStrip } from './Campaign';
 import { IndexHero, type IndexItem } from './IndexHero';
+import { StreetPlates, TapeBands } from './RuaMarca';
 
 /* As 3 direções do pedido 29 (o Kelvin escolhe uma): mesma loja, mesmo código, só muda a home e o tema.
    A · Drop (Supreme, Corteiz, Palace) · B · Campanha (Kith, Stüssy, Aimé Leon Dore, Nike) · C · Coleção (Kith, Adidas). */
@@ -12,10 +13,16 @@ import { IndexHero, type IndexItem } from './IndexHero';
 const withPhoto = (list: ProductDTO[]) => [...list.filter((p) => p.images.length > 0), ...list.filter((p) => p.images.length === 0)];
 
 /* ---------------- A · Rua (Supreme / Palace) ---------------- */
-export function HomeRua({ index, products, cats }: { index: IndexItem[]; products: ProductDTO[]; cats: [string, string][] }) {
+export function HomeRua({ index, products, cats, hot, plates, brand, info }: {
+  index: IndexItem[]; products: ProductDTO[]; cats: [string, string][]; hot: ProductDTO[];
+  plates: { kind: string; name: string; href: string; product?: ProductDTO }[]; brand: string[]; info: string[];
+}) {
   return (
     <div className="rua-home">
-      <IndexHero items={index} />
+      <IndexHero items={index} video="/campanha/abertura.mp4" poster="/campanha/abertura-poster.jpg" />
+      <TapeBands brand={brand} info={info} />
+      {hot.length > 0 && <ProductStrip title="Em alta" href="/loja" products={hot} />}
+      <StreetPlates items={plates} />
       <RuaGrid products={withPhoto(products)} cats={cats} active="" />
     </div>
   );
@@ -25,6 +32,7 @@ export function HomeRua({ index, products, cats }: { index: IndexItem[]; product
 export function RuaGrid({ products, cats, active }: { products: ProductDTO[]; cats: [string, string][]; active: string }) {
   return (
     <section className="rua-shop">
+      <h2 className="rua-h2">Toda a loja</h2>
       <nav className="rua-cats" aria-label="Categorias">
         <Link href="/loja" className={active === '' ? 'is-on' : ''}>Tudo</Link>
         <Link href="/loja?tag=novo" className={active === 'novo' ? 'is-on' : ''}>Novidades</Link>

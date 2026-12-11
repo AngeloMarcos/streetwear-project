@@ -184,3 +184,97 @@ body { background: var(--rua-paper); color: var(--rua-ink); }
 .popup input, .popup button { border-radius: 0 !important; }
 .popup button[type='submit'], .popup__form button { font-family: var(--rua-font); font-weight: 800; font-stretch: 75%; text-transform: uppercase; }
 .chip.is-active { background: none !important; color: var(--rua-ink) !important; }
+
+/* =====================================================================
+   MOVIMENTO E PERSONALIDADE (10/12, pedido do usuário: "tá muito básico")
+   ===================================================================== */
+@keyframes rua-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rua-slap { 0% { opacity: 0; transform: scale(1.6) rotate(var(--r, 0deg)); } 60% { opacity: 1; transform: scale(.94) rotate(var(--r, 0deg)); } 100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); } }
+@keyframes rua-run { to { transform: translateX(-33.333%); } }
+@keyframes rua-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Transição entre páginas */
+.rua-page { animation: rua-fade .35s ease both; }
+
+/* Logo: a fita "cola" ao abrir */
+.sd-head .logo__word { --r: -1.5deg; animation: rua-slap .5s cubic-bezier(.2,.9,.3,1.2) both; }
+
+/* Título de seção: itálico pesado condensado */
+.rua-h2 { font-family: var(--rua-font); font-weight: 900; font-style: italic; font-stretch: 75%; text-transform: uppercase; font-size: clamp(26px, 3vw, 40px); line-height: .9; letter-spacing: -.01em; margin: 0 0 14px; }
+.rua-shop .rua-h2 { padding-top: 40px; }
+.strip__head h3 { font-weight: 900; font-size: clamp(26px, 3vw, 40px); line-height: .9; }
+
+/* ---------- Abertura: vídeo, granulado e adesivos ---------- */
+.rua-index__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rua-index__media img { z-index: 1; }
+.rua-grain { position: absolute; inset: -50%; z-index: 2; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.rua-index::after { z-index: 2; }
+.rua-index__list { z-index: 3; }
+.rua-index__list a { opacity: 0; animation: rua-in .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.25s + var(--i) * .07s); }
+.rua-index__list a.is-on, .rua-index__list a:hover { transform: translateX(10px); transition: color .2s, transform .25s; }
+
+.rua-stickers { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.rua-sticker { position: absolute; opacity: 0; animation: rua-slap .55s cubic-bezier(.2,.9,.3,1.25) both; box-shadow: 0 3px 0 rgba(0,0,0,.18), 0 10px 24px rgba(0,0,0,.25);
+  font-family: var(--rua-font); font-weight: 900; font-stretch: 75%; text-transform: uppercase; line-height: 1; }
+.rua-sticker--tape { --r: 6deg; top: 9%; right: 7%; background: var(--rua-tape); color: #000; font-style: italic; font-stretch: 112%; font-size: clamp(14px, 1.6vw, 22px); padding: 8px 14px 7px; animation-delay: .7s; }
+.rua-sticker--round { --r: -12deg; bottom: calc(12% + 70px); right: 12%; width: clamp(74px, 8vw, 112px); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #000; border: 3px solid #000; display: grid; place-content: center; text-align: center; animation-delay: .9s; }
+.rua-sticker--round b { font-size: clamp(24px, 2.6vw, 38px); font-style: italic; }
+.rua-sticker--round small { font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.rua-sticker--plate { --r: -3deg; bottom: 12%; right: 6%; background: #1f4e9c; color: #fff; border: 3px solid #1f4e9c; outline: 2px solid #fff; outline-offset: -7px; border-radius: 6px; padding: 12px 18px 11px; font-size: clamp(16px, 1.8vw, 26px); animation-delay: 1.1s; }
+.rua-sticker--plate small { display: block; font-size: 10px; font-weight: 700; margin-bottom: 3px; opacity: .85; }
+
+/* ---------- Faixas de fita ---------- */
+.rua-tapes { position: relative; height: 150px; margin: 20px 0 6px; overflow: hidden; }
+.rua-tape { position: absolute; left: -5%; right: -5%; top: 50%; overflow: hidden; white-space: nowrap; padding: 13px 0 12px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.rua-tape--yellow { background: var(--rua-tape); color: #000; transform: translateY(-58%) rotate(-3deg); z-index: 1; }
+.rua-tape--black { background: #000; color: #fff; transform: translateY(-42%) rotate(2.2deg); }
+.rua-tape__run { display: inline-flex; animation: rua-run 38s linear infinite; }
+.rua-tape--black .rua-tape__run { animation-direction: reverse; animation-duration: 46s; }
+.rua-tape__run > span { display: inline-flex; flex: 0 0 auto; }
+.rua-tape b { font-family: var(--rua-font); font-weight: 900; font-style: italic; font-stretch: 75%; text-transform: uppercase; font-size: 30px; line-height: 1; padding: 0 22px; display: inline-flex; align-items: center; gap: 44px; }
+.rua-tape b::after { content: ''; width: 10px; height: 10px; background: currentColor; transform: rotate(45deg); margin-left: 22px; }
+.rua-tape--black b { font-size: 20px; font-stretch: 75%; }
+.rua-tapes:hover .rua-tape__run { animation-play-state: paused; }
+
+/* ---------- Placas de rua ---------- */
+.rua-plates { padding: 36px var(--rua-pad) 8px; }
+.rua-plates__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.rua-plate-card { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rua-tile); }
+.rua-plate-card__img, .rua-plate-card__img .art { position: absolute; inset: 0; }
+.rua-plate-card__img img, .rua-plate-card__img svg { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.rua-plate-card:hover .rua-plate-card__img img { transform: scale(1.05); }
+.rua-plate { position: absolute; left: 18px; bottom: 18px; display: grid; background: #1f4e9c; color: #fff; border-radius: 6px; padding: 10px 18px 11px; outline: 2px solid #fff; outline-offset: -7px; box-shadow: 0 6px 16px rgba(0,0,0,.2); transform: rotate(-1.5deg); transition: transform .25s cubic-bezier(.2,.9,.3,1.3); }
+.rua-plate small { font-family: var(--rua-font); font-weight: 700; font-stretch: 75%; text-transform: uppercase; font-size: 11px; opacity: .85; }
+.rua-plate b { font-family: var(--rua-font); font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: clamp(24px, 2.6vw, 36px); line-height: .95; }
+.rua-plate-card:hover .rua-plate { transform: rotate(0deg) scale(1.06); }
+.rua-plate-card:hover { text-decoration: none; }
+
+/* ---------- Peças reagem ao mouse ---------- */
+.sd-card .card__img img { transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+.sd-card:hover .card__img img:first-child { transform: scale(1.04); }
+.sd-card__info { transform: translateY(6px); transition: opacity .15s, transform .2s; }
+.sd-card:hover .sd-card__info, .sd-card:focus-within .sd-card__info { transform: none; }
+
+/* Gaveta do celular: links entram em sequência */
+.sd-drawer nav a { opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.sd-drawer.is-open nav a { opacity: 1; transform: none; }
+.sd-drawer.is-open nav a:nth-child(2) { transition-delay: .04s; } .sd-drawer.is-open nav a:nth-child(3) { transition-delay: .08s; }
+.sd-drawer.is-open nav a:nth-child(4) { transition-delay: .12s; } .sd-drawer.is-open nav a:nth-child(5) { transition-delay: .16s; }
+.sd-drawer.is-open nav a:nth-child(6) { transition-delay: .2s; }
+
+@media (max-width: 760px) {
+  .rua-tapes { height: 110px; }
+  .rua-tape b { font-size: 22px; padding: 0 14px; gap: 28px; }
+  .rua-tape--black b { font-size: 15px; }
+  .rua-plates__grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rua-plate-card { scroll-snap-align: start; }
+  .rua-sticker--round { bottom: auto; top: 6%; right: 5%; width: 68px; }
+  .rua-sticker--tape { top: 6%; right: auto; left: 5%; }
+  .rua-sticker--plate { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rua-page, .sd-head .logo__word, .rua-index__list a, .rua-sticker { animation: none; opacity: 1; }
+  .rua-tape__run { animation: none; }
+  .sd-drawer nav a { transition: none; }
+}

@@ -7,6 +7,7 @@ import { EmailForm } from '@/components/Forms';
 import { HomeCampanha, HomeColecao, HomeRua } from '@/components/Temas';
 import { temaOf } from '@/lib/tema';
 import { CATEGORIES } from '@/lib/config';
+import { announcementItems } from '@/lib/announce';
 
 type SP = Promise<{ tema?: string }>;
 
@@ -61,6 +62,14 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         <HomeRua
           cats={cats}
           products={all}
+          hot={best.length >= 4 ? best : newIn}
+          brand={['Street Dreams', 'Feito pra rua', 'São Paulo', '011']}
+          info={announcementItems(bf, [site.policies.exchangeShort])}
+          plates={[
+            { kind: 'Rua', name: 'Roupas', href: '/loja?cat=roupas', product: photo('roupas', firstNew) },
+            { kind: 'Avenida', name: 'Acessórios', href: '/loja?cat=acessorios', product: photo('acessorios', firstNew) },
+            { kind: 'Praça', name: 'Skate', href: '/loja?cat=skate', product: photo('skate', firstNew) },
+          ]}
           index={[
             { label: 'Verão 27', href: '/loja?tag=novo', img: c.verao.img, focus: c.verao.focus, alt: c.verao.alt },
             { label: 'Roupas', href: '/loja?cat=roupas', img: c.drop.img, focus: c.drop.focus, alt: c.drop.alt },
