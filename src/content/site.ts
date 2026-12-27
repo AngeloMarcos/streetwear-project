@@ -70,22 +70,19 @@ export const site = {
       kicker: 'Lookbook', title: 'Várzea, domingo 9h', text: 'Quatro looks do Verão 27 fotografados em São Paulo.',
     },
   },
-  // Tema D · Concreto: abertura com porta de aço, lambes no muro e vitrine a partir de um preço mínimo
+  // Tema D · Concreto: simples e direto, com as peças logo no começo e vitrine a partir de um preço mínimo
   concreto: {
     minPriceCents: 20000, // a home só mostra peças de R$ 200 para cima; as outras continuam na loja
     hero: {
       // ⚠️ Fotos deste tema (public/campanha/concreto) foram geradas por IA em 26/12: trocar pelas reais do Kelvin (mesmo nome de arquivo)
       img: '/campanha/concreto/rua-noite.jpg', focus: '74% center', alt: 'Rapaz de camiseta off-white e jeans largo sentado na guia à noite, com o skate do lado',
-      text: 'Streetwear para o dia a dia na rua.',
     },
-    // Cartazes colados no muro. type = tipo da peça (config.ts); vazio = novidades. O preço "a partir de" sai do banco.
-    lambes: [
-      { title: 'Verão 27', href: '/loja?tag=novo', type: '', img: '/campanha/concreto/verao.jpg', focus: 'center 70%', alt: 'Dois amigos de jorts e camiseta larga numa pista de skate de concreto' },
-      { title: 'Moletons', href: '/loja?tipo=hoodie', type: 'hoodie', img: '/campanha/concreto/moletom.jpg', focus: 'center 25%', alt: 'Modelo de moletom grafite com zíper encostada num muro de concreto' },
-      { title: 'Camisas de time', href: '/loja?tipo=jersey', type: 'jersey', img: '/campanha/concreto/times.jpg', focus: 'center 75%', alt: 'Três amigos de camisa de time e jeans largo na arquibancada da quadra' },
+    // Três fotos com link, depois das novidades. type/cat precisam ter peça à venda para a foto aparecer.
+    fotos: [
+      { title: 'Moletons', href: '/loja?tipo=hoodie', type: 'hoodie', cat: '', img: '/campanha/concreto/moletom.jpg', focus: 'center 25%', alt: 'Modelo de moletom grafite com zíper encostada num muro de concreto' },
+      { title: 'Camisas de time', href: '/loja?tipo=jersey', type: 'jersey', cat: '', img: '/campanha/concreto/times.jpg', focus: 'center 75%', alt: 'Três amigos de camisa de time e jeans largo na arquibancada da quadra' },
+      { title: 'Skate', href: '/loja?cat=skate', type: '', cat: 'skate', img: '/campanha/concreto/skate.jpg', focus: 'center 40%', alt: 'Skatista no ar por cima de um banco de concreto, à noite' },
     ],
-    // Trecho de skate no fim da home (referência High Company). Só aparece se houver peça de skate à venda.
-    skate: { title: 'Skate', text: 'Do corre pra pista.', img: '/campanha/concreto/skate.jpg', alt: 'Skatista no ar por cima de um banco de concreto, à noite' },
   },
   dropName: 'Drop 07: Concreto',
   collab: {

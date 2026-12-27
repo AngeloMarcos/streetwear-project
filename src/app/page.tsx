@@ -7,7 +7,7 @@ import { EmailForm } from '@/components/Forms';
 import { HomeCampanha, HomeColecao, HomeRua } from '@/components/Temas';
 import { HomeConcreto } from '@/components/Concreto';
 import { temaOf } from '@/lib/tema';
-import { CATEGORIES } from '@/lib/config';
+import { CATEGORIES, TYPES } from '@/lib/config';
 import { announcementItems } from '@/lib/announce';
 
 type SP = Promise<{ tema?: string }>;
@@ -109,13 +109,12 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       <div className="ed-home" data-home-tema="d">
         {blackFriday}
         <HomeConcreto
-          hero={{ img: site.concreto.hero.img, focus: site.concreto.hero.focus, alt: site.concreto.hero.alt, title: c.verao.title.join(' '), text: site.concreto.hero.text }}
+          hero={{ ...site.concreto.hero, title: c.verao.title.join(' ') }}
+          tipos={Object.entries(TYPES)
+            .map(([k, t]) => [k, t, vitrine.filter((p) => p.type === k).length] as const)
+            .filter(([, t, n]) => n > 0 && t.category === 'roupas').sort((x, y) => y[2] - x[2]).slice(0, 7).map(([k, t]) => ({ href: `/loja?tipo=${k}`, label: t.plural }))}
           novas={novas}
-          lambes={site.concreto.lambes.map((l) => {
-            const pecas = all.filter((p) => (l.type ? p.type === l.type : p.tags.includes('novo') && p.category === 'roupas'));
-            return { ...l, fromCents: pecas.length ? Math.min(...pecas.map((p) => p.priceCents)) : 0 };
-          }).filter((l) => l.fromCents > 0)}
-          cats={cats.filter(([k]) => all.some((p) => p.category === k))}
+          fotos={site.concreto.fotos.filter((f) => all.some((p) => (f.type ? p.type === f.type : p.category === f.cat)))}
           loja={vitrine.filter((p) => !usadas.has(p.id)).slice(0, 8)}
           total={all.length}
         />
