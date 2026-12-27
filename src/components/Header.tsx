@@ -139,12 +139,12 @@ export function Header({ blackFriday = false, menuTypes = [] }: { blackFriday?: 
     return () => window.removeEventListener('keydown', onKey);
   }, [setOpen]);
 
-  // Direção do pedido 29: ?tema=a|b|c troca a loja e fica guardada num cookie
+  // Direção do pedido 29: ?tema=a|b|c|d troca a loja e fica guardada num cookie
   const [tema, setTema] = useState<Tema>('b');
   const [picker, setPicker] = useState(false);
   useEffect(() => {
     const fromUrl = params.get('tema');
-    const fromCookie = document.cookie.match(/(?:^|; )sd_tema=([abc])/)?.[1];
+    const fromCookie = document.cookie.match(/(?:^|; )sd_tema=([abcd])/)?.[1];
     const t = temaOf(fromUrl ?? fromCookie);
     if (fromUrl) document.cookie = `sd_tema=${t}; path=/; max-age=2592000; samesite=lax`;
     document.documentElement.dataset.tema = t;

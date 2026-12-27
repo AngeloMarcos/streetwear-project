@@ -5,13 +5,14 @@ import { Campaign, ProductStrip } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
 import { EmailForm } from '@/components/Forms';
 import { HomeCampanha, HomeColecao, HomeRua } from '@/components/Temas';
+import { HomeConcreto } from '@/components/Concreto';
 import { temaOf } from '@/lib/tema';
 import { CATEGORIES } from '@/lib/config';
 import { announcementItems } from '@/lib/announce';
 
 type SP = Promise<{ tema?: string }>;
 
-/** Home em 3 direções (pedido 29): ?tema=a (Drop) | b (Campanha, padrão) | c (Coleção). A escolha fica num cookie. */
+/** Home em 4 direções: ?tema=a (Rua, padrão) | b (Campanha) | c (Coleção) | d (Concreto). A escolha fica num cookie. */
 export default async function Home({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const tema = temaOf(sp.tema ?? (await cookies()).get('sd_tema')?.value);
@@ -94,6 +95,29 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
             ...(skate ? [{ label: 'Skate', href: '/loja?cat=skate', img: skate.images[0], alt: `${skate.name} ${skate.colorName}` }] : []),
             { label: 'Ver tudo', href: '/loja', img: c.blackFriday.img, focus: c.blackFriday.focus, alt: c.blackFriday.alt },
           ]}
+        />
+      </div>
+    );
+  }
+
+  if (tema === 'd') {
+    // Vitrine da home só com peça a partir do preço mínimo de site.ts (posicionamento da marca)
+    const vitrine = all.filter((p) => p.fullPriceCents >= site.concreto.minPriceCents);
+    const novas = vitrine.filter((p) => p.tags.includes('novo')).slice(0, 4);
+    const usadas = new Set(novas.map((p) => p.id));
+    return (
+      <div className="ed-home" data-home-tema="d">
+        {blackFriday}
+        <HomeConcreto
+          hero={{ img: site.concreto.hero.img, focus: site.concreto.hero.focus, alt: site.concreto.hero.alt, title: c.verao.title.join(' '), text: site.concreto.hero.text }}
+          novas={novas}
+          lambes={site.concreto.lambes.map((l) => {
+            const pecas = all.filter((p) => (l.type ? p.type === l.type : p.tags.includes('novo') && p.category === 'roupas'));
+            return { ...l, fromCents: pecas.length ? Math.min(...pecas.map((p) => p.priceCents)) : 0 };
+          }).filter((l) => l.fromCents > 0)}
+          cats={cats.filter(([k]) => all.some((p) => p.category === k))}
+          loja={vitrine.filter((p) => !usadas.has(p.id)).slice(0, 8)}
+          total={all.length}
         />
       </div>
     );
