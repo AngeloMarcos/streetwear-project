@@ -1,0 +1,106 @@
+/* =====================================================================
+   D · VITRINE (27/12/2026) · html[data-tema='d']
+   Referência High Company: tudo branco, peça recortada solta no fundo, letra pequena,
+   metade da tela para uma foto grande. A cor vem das peças e das fotos.
+   A foto do produto precisa ter fundo branco. Só vale com o tema D.
+   ===================================================================== */
+html[data-tema='d'] {
+  --vit-lado: 16px;
+  --vit-txt: var(--font-geist, system-ui);
+  --rua-tile: #fff;
+  --rua-head: 76px;
+}
+html[data-tema='d'] body { background: #fff; color: #000; }
+html[data-tema='d'] .announce { display: none; }
+
+/* ---------- Topo ---------- */
+html[data-tema='d'] .sd-head { background: #fff; padding: 0 var(--vit-lado); gap: 36px; }
+html[data-tema='d'] .sd-head .logo__word { font-size: 17px; }
+html[data-tema='d'] .sd-head__nav { gap: 16px; }
+html[data-tema='d'] .sd-head__nav a, html[data-tema='d'] .sd-head__txt { font: 400 14px/1 var(--vit-txt); text-transform: uppercase; letter-spacing: 0; color: #000; }
+html[data-tema='d'] .sd-head__txt { white-space: nowrap; }
+html[data-tema='d'] .sd-head__nav a.is-active { font-weight: 700; text-decoration: none; }
+
+/* ---------- Home: blocos alternados ---------- */
+.vit__h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.vit-bloco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 0 var(--vit-lado); margin-bottom: 40px; }
+.vit-bloco:nth-of-type(odd) .vit-foto { order: 2; }
+.vit-foto { display: flex; flex-direction: column; color: #000; }
+.vit-foto:hover { text-decoration: none; }
+.vit-foto img { flex: 1; width: 100%; height: 0; min-height: 62vh; object-fit: cover; }
+.vit-foto h2 { margin: 10px 0 0; font-family: var(--rua-font); font-style: italic; font-weight: 900; font-size: 24px; line-height: 1.1; font-stretch: 100%; letter-spacing: -.01em; }
+.vit-pecas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: space-evenly; gap: 36px 0; padding: 20px 0 44px; }
+.vit-tudo { display: block; width: fit-content; margin: 72px auto 104px; padding: 12px 4px; color: #000; font: 700 16px/1 var(--vit-txt); text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- Peça: recortada no branco, nome e preço centralizados ---------- */
+html[data-tema='d'] .sd-card { background: none; }
+html[data-tema='d'] .sd-card .card__img { aspect-ratio: 1; background: none; border: 0; }
+html[data-tema='d'] .sd-card .card__img .art, html[data-tema='d'] .sd-card .card__img img { background: none; }
+html[data-tema='d'] .sd-card .card__img img { object-fit: contain; transition: transform .3s; }
+html[data-tema='d'] .sd-card:hover .card__img img { transform: scale(1.04); }
+html[data-tema='d'] .sd-card .sd-card__info { position: static; opacity: 1; transform: none; background: none; padding: 8px 6px 0; pointer-events: auto; text-align: center; }
+html[data-tema='d'] .sd-card :is(.sd-card__name, .sd-card__price) { justify-content: center; font: 400 13px/1.45 var(--vit-txt); text-transform: uppercase; letter-spacing: 0; color: #000; }
+html[data-tema='d'] .sd-card .sd-card__price { margin: 0; }
+html[data-tema='d'] .sd-card .sd-card__price b { font-weight: 400; }
+html[data-tema='d'] .sd-card .sd-card__price s { color: #666; }
+html[data-tema='d'] .sd-card .fav { display: none; }
+
+/* ---------- Loja: filtros em texto na lateral ---------- */
+html[data-tema='d'] .shop-head { padding: 12px var(--vit-lado) 0; }
+html[data-tema='d'] .shop-head h1 { font: 700 14px/1.3 var(--vit-txt); text-transform: uppercase; letter-spacing: 0; }
+html[data-tema='d'] .shop-head__n { font: inherit; font-weight: 400; color: #555; }
+html[data-tema='d'] .shop-head__bar, html[data-tema='d'] .result-count, html[data-tema='d'] .result-count + br { display: none; }
+html[data-tema='d'] .shop-toolbar { padding: 0 var(--vit-lado); justify-content: flex-end; margin-top: -30px; background: none; }
+html[data-tema='d'] .shop-toolbar .select { height: 36px; border: 0; background-color: #fff; font: 400 14px/1 var(--vit-txt); text-transform: uppercase; }
+html[data-tema='d'] .shop { grid-template-columns: 150px minmax(0, 1fr); gap: 32px; padding: 20px var(--vit-lado) 104px; }
+html[data-tema='d'] .filters h4 { font: 700 13px/1.4 var(--vit-txt); text-transform: uppercase; letter-spacing: 0; }
+html[data-tema='d'] .filters label { gap: 0; padding: 3px 0; font: 400 13px/1.4 var(--vit-txt); text-transform: uppercase; cursor: pointer; }
+html[data-tema='d'] .filters label input { position: absolute; opacity: 0; }
+html[data-tema='d'] .filters label:hover, html[data-tema='d'] .filters label:has(:checked) { font-weight: 700; }
+html[data-tema='d'] .filters label:has(:focus-visible) { outline: 2px solid #000; }
+html[data-tema='d'] .shop .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 12px; }
+
+/* ---------- Produto ---------- */
+html[data-tema='d'] .pdp--ed { padding: 8px var(--vit-lado) 88px; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 64px; }
+html[data-tema='d'] .pdp--ed :is(.gal__main, .gal__slide, .gal__slide .art) { background: #fff; border: 0; }
+html[data-tema='d'] .pdp--ed .gal__slide img { object-fit: contain; }
+html[data-tema='d'] .pdp--ed .crumbs, html[data-tema='d'] .pdp--ed .card__new { display: none; }
+html[data-tema='d'] .pdp--ed .pdp__title { font: 700 21px/1.25 var(--vit-txt); text-transform: uppercase; letter-spacing: 0; }
+html[data-tema='d'] .pdp--ed .pdp__price { margin-top: 6px; font: 400 17px/1.3 var(--vit-txt); }
+html[data-tema='d'] .pdp--ed :is(.pdp__pay, .trust li, .pdp__color) { font: 400 14px/1.5 var(--vit-txt); text-transform: none; letter-spacing: 0; color: #444; }
+html[data-tema='d'] .pdp--ed .sizes { gap: 10px; }
+html[data-tema='d'] .pdp--ed .size { min-width: 48px; width: auto; height: 48px; padding: 0 12px; border: 2px solid #000; border-radius: 999px; background: #fff; color: #000; font: 600 14px/1 var(--vit-txt); }
+html[data-tema='d'] .pdp--ed .size.is-active { background: #000; color: #fff; }
+html[data-tema='d'] .pdp--ed .size:disabled { border-color: #bbb; color: #8a8a8a; }
+html[data-tema='d'] .pdp--ed #comprar { height: 58px; border-radius: 0; background: #000; color: #fff; font: 700 16px/1 var(--vit-txt); text-transform: uppercase; letter-spacing: 0; }
+html[data-tema='d'] .pdp--ed .fav--wide { height: auto; justify-content: flex-start; padding: 0; border: 0; background: none; font: 400 14px/1.4 var(--vit-txt); }
+html[data-tema='d'] .pdp--ed .pdp__details summary { font: 600 14px/1.4 var(--vit-txt); text-transform: none; letter-spacing: 0; }
+html[data-tema='d'] .strip__head h3 { font-family: var(--rua-font); font-style: italic; font-weight: 900; font-size: 24px; line-height: 1.1; font-stretch: 100%; text-transform: none; letter-spacing: -.01em; }
+html[data-tema='d'] .strip__row { scroll-padding-left: var(--vit-lado); }
+html[data-tema='d'] :is(.strip__head, .strip__row) { padding-left: var(--vit-lado); padding-right: var(--vit-lado); }
+
+/* ---------- Rodapé ---------- */
+html[data-tema='d'] .footer { background: #fafafa; color: #000; border: 0; padding: 56px var(--vit-lado) 24px; }
+html[data-tema='d'] .footer__mark { display: none; }
+html[data-tema='d'] .footer h4 { font: 700 14px/1.4 var(--vit-txt); text-transform: none; letter-spacing: 0; }
+html[data-tema='d'] .footer a:not(.logo) { font: 400 14px/1.5 var(--vit-txt); text-transform: none; letter-spacing: 0; color: #000; }
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 1024px) {
+  html[data-tema='d'] .pdp--ed { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 56px; }
+  html[data-tema='d'] .pdp--ed .pdp__info { padding: 20px var(--vit-lado) 0; }
+  html[data-tema='d'] .gal__thumbs { display: grid; visibility: hidden; position: absolute; width: 1px; height: 1px; overflow: hidden; }
+}
+@media (max-width: 860px) {
+  html[data-tema='d'] { --rua-head: 56px; }
+  .vit-bloco { grid-template-columns: minmax(0, 1fr); padding: 0; margin-bottom: 24px; }
+  .vit-bloco:nth-of-type(odd) .vit-foto { order: 0; }
+  .vit-foto img { flex: none; height: auto; min-height: 0; aspect-ratio: 1; }
+  .vit-foto h2 { padding: 0 var(--vit-lado); }
+  .vit-pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 0; padding: 20px 8px 32px; }
+  html[data-tema='d'] .shop-toolbar { margin-top: 6px; justify-content: space-between; }
+  html[data-tema='d'] .shop-toolbar .filters-toggle { font: 400 14px/1 var(--vit-txt); text-transform: uppercase; color: #000 !important; }
+  html[data-tema='d'] .shop { grid-template-columns: minmax(0, 1fr); padding: 8px 8px 72px; }
+  html[data-tema='d'] .shop .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html[data-tema='d'] .sd-card .card__img img { transition: none; } }

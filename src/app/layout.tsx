@@ -14,7 +14,7 @@ import './sd-premium.css';
 import './sd-loja.css';
 import './sd-temas.css';
 import './sd-rua.css';
-import './sd-concreto.css';
+import './sd-vitrine.css';
 import { CartProvider } from '@/components/CartProvider';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Header, Logo } from '@/components/Header';
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // O tema Concreto já sai pronto do servidor, para a página não piscar em branco antes do JavaScript
-  const concreto = temaOf((await cookies()).get('sd_tema')?.value) === 'd';
+  // O tema Vitrine já sai pronto do servidor, para a página não piscar em branco antes do JavaScript
+  const vitrine = temaOf((await cookies()).get('sd_tema')?.value) === 'd';
   const [bf, catalog] = await Promise.all([getBf(), listProducts(undefined, 200)]);
   // Tipos que têm peça na loja, para o menu grande do cabeçalho (nunca mostrar link que dá em página vazia)
   const menuTypes = [...new Set(catalog.map((p) => p.type))];
@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const list = announcementItems(bf).map((a) => a.toUpperCase());
   const ann = [...list, ...list];
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${geist.variable} ${serif.variable} ${mono.variable}`} data-tema={concreto ? 'd' : undefined} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${archivo.variable} ${geist.variable} ${serif.variable} ${mono.variable}`} data-tema={vitrine ? 'd' : undefined} suppressHydrationWarning>
       <body>
         <CartProvider config={shopConfig}>
           <SiteChrome focus={

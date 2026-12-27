@@ -5,14 +5,14 @@ import { Campaign, ProductStrip } from '@/components/Campaign';
 import { Countdown } from '@/components/Countdown';
 import { EmailForm } from '@/components/Forms';
 import { HomeCampanha, HomeColecao, HomeRua } from '@/components/Temas';
-import { HomeConcreto } from '@/components/Concreto';
+import { HomeVitrine } from '@/components/Vitrine';
 import { temaOf } from '@/lib/tema';
-import { CATEGORIES, TYPES } from '@/lib/config';
+import { CATEGORIES } from '@/lib/config';
 import { announcementItems } from '@/lib/announce';
 
 type SP = Promise<{ tema?: string }>;
 
-/** Home em 4 direções: ?tema=a (Rua, padrão) | b (Campanha) | c (Coleção) | d (Concreto). A escolha fica num cookie. */
+/** Home em 4 direções: ?tema=a (Rua, padrão) | b (Campanha) | c (Coleção) | d (Vitrine). A escolha fica num cookie. */
 export default async function Home({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const tema = temaOf(sp.tema ?? (await cookies()).get('sd_tema')?.value);
@@ -101,23 +101,16 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   }
 
   if (tema === 'd') {
-    // Vitrine da home só com peça a partir do preço mínimo de site.ts (posicionamento da marca)
-    const vitrine = all.filter((p) => p.fullPriceCents >= site.concreto.minPriceCents);
-    const novas = vitrine.filter((p) => p.tags.includes('novo')).slice(0, 4);
-    const usadas = new Set(novas.map((p) => p.id));
+    const v = site.vitrine;
+    const caras = all.filter((p) => p.fullPriceCents >= v.minPriceCents);
     return (
       <div className="ed-home" data-home-tema="d">
         {blackFriday}
-        <HomeConcreto
-          hero={{ ...site.concreto.hero, title: c.verao.title.join(' ') }}
-          tipos={Object.entries(TYPES)
-            .map(([k, t]) => [k, t, vitrine.filter((p) => p.type === k).length] as const)
-            .filter(([, t, n]) => n > 0 && t.category === 'roupas').sort((x, y) => y[2] - x[2]).slice(0, 7).map(([k, t]) => ({ href: `/loja?tipo=${k}`, label: t.plural }))}
-          novas={novas}
-          fotos={site.concreto.fotos.filter((f) => all.some((p) => (f.type ? p.type === f.type : p.category === f.cat)))}
-          loja={vitrine.filter((p) => !usadas.has(p.id)).slice(0, 8)}
-          total={all.length}
-        />
+        <HomeVitrine blocos={v.blocos.map((b) => ({
+          ...b,
+          // na ordem dos tipos de site.ts; sem peça, o bloco não aparece
+          pecas: b.types.flatMap((t) => caras.filter((p) => p.type === t)).slice(0, v.porBloco),
+        })).filter((b) => b.pecas.length > 0)} />
       </div>
     );
   }
